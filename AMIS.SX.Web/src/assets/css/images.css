@@ -1,0 +1,80 @@
+/* MISA Image Sprite CSS - Background Images & Illustrations */
+
+/* Base Image Class */
+.ms-image {
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+}
+
+/* ==================== LOGOS ==================== */
+.ms-image-logo-misa {
+  width: 30px;
+  height: 30px;
+  background-image: url('../images/pas.ic_production_100px-626a0b65.svg');
+}
+
+.ms-image-logo-misa-sm {
+  width: 80px;
+  height: 28px;
+  background-image: url('../images/logo-misa.png');
+}
+
+.ms-image-logo-production {
+  width: 100px;
+  height: 100px;
+  background-image: url('../images/pas.ic_production_100px-626a0b65.svg');
+}
+
+/* ==================== AVATARS ==================== */
+.ms-image-avatar-default {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e5e7eb;
+  background-image: url('../images/avatar-default.png');
+}
+
+.ms-image-avatar-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.ms-image-avatar-lg {
+  width: 64px;
+  height: 64px;
+}
+
+.ms-image-avatar-xl {
+  width: 96px;
+  height: 96px;
+}
+
+/*--image tồn kho---*/
+.ms-image-inventory {
+  width: 24px;
+  height: 24px;
+  background-image: url('../images/pas.ic_package-e7cf3c47.svg');
+}
+
+.ms-image-user-controlpanel {
+  width: 24px;
+  height: 24px;
+  background-image: url('../images/user.svg');
+}
+.ms-image-knowledge-trigger {
+  width: 24px;
+  height: 24px;
+  background-image: url('../images/knowledge-trigger.svg');
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .ms-image-lg,
+  .ms-image-xl,
+  .ms-image-xxl {
+    width: 100%;
+    height: auto;
+  }
+}

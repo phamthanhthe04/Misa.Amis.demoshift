@@ -1,0 +1,176 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using MISA.AMIS.SX.Core.DTOs;
+using MISA.AMIS.SX.Core.Entities;
+using MISA.AMIS.SX.Core.Interfaces;
+
+namespace MISA.AMIS.SX.Api.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class ShiftsController : ControllerBase
+    {
+        private readonly IShiftService _service;
+
+        public ShiftsController(IShiftService service)
+        {
+            _service = service;
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<PagedResult<ShiftDto>>> GetAll([FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 20, [FromQuery] string? q = null, [FromQuery] int? status = null, [FromQuery] string? sortBy = null, [FromQuery] string? sortDir = null)
+        {
+            // Tenant id should come from authenticated user / middleware; for demo use header
+            if (!Request.Headers.TryGetValue("X-Tenant-Id", out var tenantHeader)) return BadRequest("Missing tenant header");
+            if (!Guid.TryParse(tenantHeader, out var tenantId)) return BadRequest("Invalid tenant id");
+
+            var result = await _service.GetAllAsync(tenantId, pageIndex, pageSize, q, status, sortBy, sortDir);
+            return Ok(result);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<ShiftDto>> GetById(Guid id)
+        {
+            if (!Request.Headers.TryGetValue("X-Tenant-Id", out var tenantHeader)) return BadRequest("Missing tenant header");
+            if (!Guid.TryParse(tenantHeader, out var tenantId)) return BadRequest("Invalid tenant id");
+
+            var shift = await _service.GetByIdAsync(tenantId, id);
+            if (shift == null) return NotFound();
+            // Map to DTO
+            var dto = new ShiftDto
+            {
+                Id = shift.Id,
+                TenantId = shift.TenantId,
+                ShiftCode = shift.ShiftCode,
+                ShiftName = shift.ShiftName,
+                StartTime = shift.StartTime,
+                EndTime = shift.EndTime,
+                BreakStartTime = shift.BreakStartTime,
+                BreakEndTime = shift.BreakEndTime,
+                Description = shift.Description,
+                Status = shift.Status,
+                IsDeleted = shift.IsDeleted,
+                CreatedBy = shift.CreatedBy,
+                CreatedAt = shift.CreatedAt,
+                UpdatedBy = shift.UpdatedBy,
+                UpdatedAt = shift.UpdatedAt
+            };
+            return Ok(dto);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<ShiftDto>> Create([FromBody] ShiftCreateDto create)
+        {
+            if (!Request.Headers.TryGetValue("X-Tenant-Id", out var tenantHeader)) return BadRequest("Missing tenant header");
+            if (!Guid.TryParse(tenantHeader, out var tenantId)) return BadRequest("Invalid tenant id");
+            if (!Request.Headers.TryGetValue("X-User-Id", out var userHeader)) return BadRequest("Missing user header");
+            if (!Guid.TryParse(userHeader, out var userId)) return BadRequest("Invalid user id");
+
+            // Basic validation
+            if (string.IsNullOrWhiteSpace(create.ShiftCode)) return BadRequest("ShiftCode is required");
+            if (string.IsNullOrWhiteSpace(create.ShiftName)) return BadRequest("ShiftName is required");
+
+            var entity = new Shift
+            {
+                Id = Guid.NewGuid(),
+                TenantId = tenantId,
+                ShiftCode = create.ShiftCode,
+                ShiftName = create.ShiftName,
+                StartTime = create.StartTime,
+                EndTime = create.EndTime,
+                BreakStartTime = create.BreakStartTime,
+                BreakEndTime = create.BreakEndTime,
+                Description = create.Description,
+                Status = create.Status,
+                IsDeleted = false,
+                CreatedBy = userId,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            var created = await _service.CreateAsync(tenantId, entity, userId);
+
+            var dto = new ShiftDto
+            {
+                Id = created.Id,
+                TenantId = created.TenantId,
+                ShiftCode = created.ShiftCode,
+                ShiftName = created.ShiftName,
+                StartTime = created.StartTime,
+                EndTime = created.EndTime,
+                BreakStartTime = created.BreakStartTime,
+                BreakEndTime = created.BreakEndTime,
+                Description = created.Description,
+                Status = created.Status,
+                IsDeleted = created.IsDeleted,
+                CreatedBy = created.CreatedBy,
+                CreatedAt = created.CreatedAt
+            };
+
+            return CreatedAtAction(nameof(GetById), new { id = dto.Id }, dto);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<ShiftDto>> Update(Guid id, [FromBody] ShiftUpdateDto update)
+        {
+            if (!Request.Headers.TryGetValue("X-Tenant-Id", out var tenantHeader)) return BadRequest("Missing tenant header");
+            if (!Guid.TryParse(tenantHeader, out var tenantId)) return BadRequest("Invalid tenant id");
+            if (!Request.Headers.TryGetValue("X-User-Id", out var userHeader)) return BadRequest("Missing user header");
+            if (!Guid.TryParse(userHeader, out var userId)) return BadRequest("Invalid user id");
+
+            // Basic validation
+            if (string.IsNullOrWhiteSpace(update.ShiftCode)) return BadRequest("ShiftCode is required");
+            if (string.IsNullOrWhiteSpace(update.ShiftName)) return BadRequest("ShiftName is required");
+
+            var entity = new Shift
+            {
+                ShiftCode = update.ShiftCode,
+                ShiftName = update.ShiftName,
+                StartTime = update.StartTime,
+                EndTime = update.EndTime,
+                BreakStartTime = update.BreakStartTime,
+                BreakEndTime = update.BreakEndTime,
+                Description = update.Description,
+                Status = update.Status
+            };
+
+            var updated = await _service.UpdateAsync(tenantId, id, entity, userId);
+
+            var dto = new ShiftDto
+            {
+                Id = updated.Id,
+                TenantId = updated.TenantId,
+                ShiftCode = updated.ShiftCode,
+                ShiftName = updated.ShiftName,
+                StartTime = updated.StartTime,
+                EndTime = updated.EndTime,
+                BreakStartTime = updated.BreakStartTime,
+                BreakEndTime = updated.BreakEndTime,
+                Description = updated.Description,
+                Status = updated.Status,
+                IsDeleted = updated.IsDeleted,
+                CreatedBy = updated.CreatedBy,
+                CreatedAt = updated.CreatedAt,
+                UpdatedBy = updated.UpdatedBy,
+                UpdatedAt = updated.UpdatedAt
+            };
+
+            return Ok(dto);
+        }
+
+        [HttpDelete]
+        public async Task<ActionResult> Delete([FromQuery] Guid[] ids)
+        {
+            if (!Request.Headers.TryGetValue("X-Tenant-Id", out var tenantHeader)) return BadRequest("Missing tenant header");
+            if (!Guid.TryParse(tenantHeader, out var tenantId)) return BadRequest("Invalid tenant id");
+            if (!Request.Headers.TryGetValue("X-User-Id", out var userHeader)) return BadRequest("Missing user header");
+            if (!Guid.TryParse(userHeader, out var userId)) return BadRequest("Invalid user id");
+
+            if (ids == null || ids.Length == 0) return BadRequest("No ids provided");
+
+            var res = await _service.DeleteAsync(tenantId, ids, userId);
+            return Ok(new { deleted = res });
+        }
+    }
+}

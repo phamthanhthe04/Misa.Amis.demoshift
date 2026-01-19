@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using MISA.AMIS.SX.Core.DTOs;
+using MISA.AMIS.SX.Core.Entities;
+
+namespace MISA.AMIS.SX.Core.Interfaces
+{
+    /// <summary>
+    /// N?i dung hàm
+    /// </summary>
+    /// Ch?c n?ng: Service cho Shift (business logic)
+    /// Created by : PTThe (06/06/2024)
+    public interface IShiftService
+    {
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: L?y danh sách phân trang
+        /// Created by : PTThe (06/06/2024)
+        Task<PagedResult<ShiftDto>> GetAllAsync(Guid tenantId, int pageIndex, int pageSize, string? q = null, int? status = null, string? sortBy = null, string? sortDir = null);
+
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: L?y theo id
+        /// Created by : PTThe (06/06/2024)
+        Task<Shift?> GetByIdAsync(Guid tenantId, Guid id);
+
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: T?o m?i
+        /// Created by : PTThe (06/06/2024)
+        Task<Shift> CreateAsync(Guid tenantId, Shift entity, Guid createdBy);
+
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: C?p nh?t
+        /// Created by : PTThe (06/06/2024)
+        Task<Shift> UpdateAsync(Guid tenantId, Guid id, Shift entity, Guid updatedBy);
+
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: Xóa (soft) nhi?u id
+        /// Created by : PTThe (06/06/2024)
+        Task<int> DeleteAsync(Guid tenantId, IEnumerable<Guid> ids, Guid deletedBy);
+    }
+}

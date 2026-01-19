@@ -1,0 +1,65 @@
+﻿using System;
+using MISA.AMIS.SX.Core.Common;
+
+namespace MISA.AMIS.SX.Core.Entities
+{
+    /// <summary>
+    /// Entity biểu diễn ca làm việc
+    /// Mapping: shift_id (GUID) → Id (Guid)
+    /// Mapping: shift_status → Status
+    /// </summary>
+    /// Created by : PTThe (06/06/2024)
+    public class Shift : BaseEntity
+    {
+        // Map DB primary key shift_id (CHAR(36) GUID) to Guid Id here and hide BaseEntity.Id
+        [Column("shift_id", Sortable = true)] 
+        public new Guid Id { get; set; } = Guid.NewGuid();
+
+        [Column("tenant_id", Sortable = true)] 
+        public Guid TenantId { get; set; }
+        
+        [Column("shift_code", Searchable = true, Sortable = true)] 
+        public string ShiftCode { get; set; } = string.Empty;
+        
+        [Column("shift_name", Searchable = true, Sortable = true)] 
+        public string ShiftName { get; set; } = string.Empty;
+
+        // Times represented as TimeSpan
+        [Column("start_time", Sortable = true)] 
+        public TimeSpan StartTime { get; set; }
+        
+        [Column("end_time", Sortable = true)] 
+        public TimeSpan EndTime { get; set; }
+        
+        [Column("break_start_time", Sortable = true)] 
+        public TimeSpan? BreakStartTime { get; set; }
+        
+        [Column("break_end_time", Sortable = true)] 
+        public TimeSpan? BreakEndTime { get; set; }
+
+        // Working hours calculation
+        [Column("working_hour", Sortable = true)] 
+        public decimal WorkingHour { get; set; }
+        
+        [Column("break_hour", Sortable = true)] 
+        public decimal BreakHour { get; set; }
+
+        [Column("description", Searchable = true, Sortable = true)] 
+        public string? Description { get; set; }
+
+        // Database column: shift_status (TINYINT 1=Active, 0=Inactive)
+        // ⭐ Searchable = true để search theo text "Đang hoạt động", "Ngừng hoạt động"
+        [Column("shift_status", Searchable = true, Sortable = true)] 
+        public int Status { get; set; } = 1;
+
+        [Column("created_by", Sortable = true)] 
+        public Guid CreatedBy { get; set; }
+        
+        [Column("updated_by", Sortable = true)] 
+        public Guid? UpdatedBy { get; set; }
+
+        // Validation constraints
+        public const int ShiftCodeMaxLength = 50;
+        public const int ShiftNameMaxLength = 255;
+    }
+}

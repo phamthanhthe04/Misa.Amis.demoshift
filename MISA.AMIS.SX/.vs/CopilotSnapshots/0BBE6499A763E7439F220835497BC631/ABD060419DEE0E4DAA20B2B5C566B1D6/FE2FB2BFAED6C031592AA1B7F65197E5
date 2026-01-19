@@ -1,0 +1,177 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+using Dapper;
+using MISA.AMIS.SX.Core.Common;
+using MISA.AMIS.SX.Core.DTOs;
+
+namespace MISA.AMIS.SX.Infrastructure.Repositories
+{
+    /// <summary>
+    /// Generic base repository providing helpers for building SQL where/order clauses
+    /// based on ColumnAttribute and executing paged queries.
+    /// </summary>
+    public abstract class BaseRepository
+    {
+        protected readonly Func<IDbConnection> _connectionFactory;
+
+        protected BaseRepository(Func<IDbConnection> connectionFactory)
+        {
+            _connectionFactory = connectionFactory;
+        }
+
+        protected static string GetColumnNameFromProperty(Type entityType, string propName)
+        {
+            var prop = entityType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .FirstOrDefault(p => string.Equals(p.Name, propName, StringComparison.OrdinalIgnoreCase));
+            if (prop != null)
+            {
+                var attr = prop.GetCustomAttribute<ColumnAttribute>();
+                if (attr != null) return attr.Name;
+                // fallback to snake_case of property name
+                return ToSnakeCase(prop.Name);
+            }
+
+            // If not found by property, assume caller passed a column name already
+            return propName;
+        }
+
+        protected static IEnumerable<string> GetSearchableColumns(Type entityType)
+        {
+            return entityType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Select(p => new { Prop = p, Attr = p.GetCustomAttribute<ColumnAttribute>() })
+                .Where(x => x.Attr != null && x.Attr.Searchable)
+                .Select(x => x.Attr!.Name);
+        }
+
+        protected static IEnumerable<string> GetSortableColumns(Type entityType)
+        {
+            return entityType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Select(p => new { Prop = p, Attr = p.GetCustomAttribute<ColumnAttribute>() })
+                .Where(x => x.Attr != null && x.Attr.Sortable)
+                .Select(x => x.Attr!.Name);
+        }
+
+        protected (string whereSql, DynamicParameters parameters) BuildWhereFromFilters<T>(IDictionary<string, object?>? filters, string? q = null, IEnumerable<string>? initialClauses = null)
+        {
+            var entityType = typeof(T);
+            var whereClauses = new List<string>();
+            var parameters = new DynamicParameters();
+
+            if (initialClauses != null)
+            {
+                whereClauses.AddRange(initialClauses);
+            }
+
+            // Global text search using searchable columns
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                var searchCols = GetSearchableColumns(entityType).ToList();
+                if (searchCols.Any())
+                {
+                    var parts = searchCols.Select((c, idx) => $"{c} LIKE CONCAT('%', @q, '%')");
+                    whereClauses.Add("(" + string.Join(" OR ", parts) + ")");
+                    parameters.Add("q", q);
+                }
+            }
+
+            if (filters != null)
+            {
+                foreach (var kv in filters)
+                {
+                    var key = kv.Key;
+                    var value = kv.Value;
+
+                    // Map property name to column name if needed
+                    var column = GetColumnNameFromProperty(entityType, key);
+                    var paramName = "p_" + key.Replace('.', '_');
+
+                    if (value == null)
+                    {
+                        whereClauses.Add($"{column} IS NULL");
+                    }
+                    else if (value is string s)
+                    {
+                        // treat string filters as contains
+                        whereClauses.Add($"{column} LIKE CONCAT('%', @{paramName}, '%')");
+                        parameters.Add(paramName, s);
+                    }
+                    else
+                    {
+                        whereClauses.Add($"{column} = @{paramName}");
+                        parameters.Add(paramName, value);
+                    }
+                }
+            }
+
+            var where = whereClauses.Any() ? string.Join(" AND ", whereClauses) : "1";
+            return (where, parameters);
+        }
+
+        protected string BuildOrderBy<T>(string? sortBy, string? sortDir, string defaultOrderBy = "created_at DESC")
+        {
+            var entityType = typeof(T);
+            if (string.IsNullOrWhiteSpace(sortBy)) return defaultOrderBy;
+
+            // Map sortBy which may be prop name or column name
+            var column = GetColumnNameFromProperty(entityType, sortBy);
+            var sortable = GetSortableColumns(entityType).Any(c => string.Equals(c, column, StringComparison.OrdinalIgnoreCase));
+            if (!sortable) return defaultOrderBy;
+
+            var dir = string.Equals(sortDir, "asc", StringComparison.OrdinalIgnoreCase) ? "ASC" : "DESC";
+            return $"{column} {dir}";
+        }
+
+        protected async Task<PagedResult<TDto>> QueryPagedAsync<TDto>(string selectClause, string tableName, string whereClause, DynamicParameters parameters, string orderBy, int pageIndex, int pageSize)
+        {
+            using var db = _connectionFactory();
+            var sql = $@"
+SELECT SQL_CALC_FOUND_ROWS
+    {selectClause}
+FROM {tableName}
+WHERE {whereClause}
+ORDER BY {orderBy}
+LIMIT @PageSize OFFSET @Offset;
+SELECT FOUND_ROWS();";
+
+            parameters.Add("PageSize", pageSize);
+            parameters.Add("Offset", (pageIndex - 1) * pageSize);
+
+            using var multi = await db.QueryMultipleAsync(sql, parameters);
+            var items = (await multi.ReadAsync<TDto>()).ToList();
+            var total = (await multi.ReadFirstOrDefaultAsync<int>());
+
+            return new PagedResult<TDto>
+            {
+                Items = items,
+                TotalCount = total,
+                PageIndex = pageIndex,
+                PageSize = pageSize
+            };
+        }
+
+        private static string ToSnakeCase(string str)
+        {
+            if (string.IsNullOrEmpty(str)) return str;
+            var sb = new StringBuilder();
+            for (int i = 0; i < str.Length; i++)
+            {
+                var c = str[i];
+                if (char.IsUpper(c))
+                {
+                    if (i > 0) sb.Append('_');
+                    sb.Append(char.ToLowerInvariant(c));
+                }
+                else
+                {
+                    sb.Append(c);
+                }
+            }
+            return sb.ToString();
+        }
+    }
+}

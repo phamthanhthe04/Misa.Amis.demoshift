@@ -1,0 +1,33 @@
+﻿using System;
+
+namespace MISA.AMIS.SX.Core.Common
+{
+    /// <summary>
+    /// Các giá trị mặc định cho development/testing
+    /// Aligned with new schema design
+    /// </summary>
+    public static class DefaultValues
+    {
+        /// <summary>
+        /// Tenant mặc định: Công ty MISA
+        /// </summary>
+        public static class Tenant
+        {
+            // ⭐ Changed from GUID to "DEFAULT" to match schema design
+            public const string Id = "DEFAULT";
+            public const string Name = "Công ty demo MISA";
+        }
+
+        /// <summary>
+        /// User mặc định: Hệ thống
+        /// </summary>
+        public static class User
+        {
+            // ⭐ Changed from GUID to "SYSTEM" to match schema design
+            public const string Id = "SYSTEM";
+            public const string Username = "system";
+            public const string FullName = "Hệ thống";
+            public const string Email = "system@misa.vn";
+        }
+    }
+}

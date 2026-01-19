@@ -1,0 +1,49 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace MISA.AMIS.SX.Core.Interfaces
+{
+    /// <summary>
+    /// Nội dung hàm
+    /// </summary>
+    /// Chức năng
+    /// Created by : PTThe (10/01/2026)
+    public interface IRepository<T> where T : class
+    {
+        /// <summary>
+        /// Nội dung hàm
+        /// </summary>
+        /// Chức năng
+        /// Created by : PTThe (10/01/2026)
+        Task<IEnumerable<T>> GetAllAsync();
+
+        /// <summary>
+        /// Nội dung hàm
+        /// </summary>
+        /// Chức năng
+        /// Created by : PTThe (10/01/2026)
+        Task<T?> GetByIdAsync(Guid id);
+
+        /// <summary>
+        /// Nội dung hàm
+        /// </summary>
+        /// Chức năng
+        /// Created by : PTThe (10/01/2026)
+        Task<T> AddAsync(T entity);
+
+        /// <summary>
+        /// Nội dung hàm
+        /// </summary>
+        /// Chức năng
+        /// Created by : PTThe (10/01/2026)
+        Task<T> UpdateAsync(T entity);
+
+        /// <summary>
+        /// Nội dung hàm
+        /// </summary>
+        /// Chức năng
+        /// Created by : PTThe (10/01/2026)
+        Task DeleteAsync(Guid id);
+    }
+}

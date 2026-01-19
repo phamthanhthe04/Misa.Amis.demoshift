@@ -1,0 +1,15 @@
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\MISA.AMIS.SX.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\MISA.AMIS.SX.Infrastructure.AssemblyInfoInputs.cache
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\MISA.AMIS.SX.Infrastructure.AssemblyInfo.cs
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\MISA.AMIS.SX.Infrastructure.csproj.CoreCompileInputs.cache
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\MISA.AMIS.SX.Infrastructure.csproj.AssemblyReference.cache
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\bin\Debug\net8.0\MISA.AMIS.SX.Infrastructure.deps.json
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\bin\Debug\net8.0\MISA.AMIS.SX.Infrastructure.dll
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\bin\Debug\net8.0\MISA.AMIS.SX.Infrastructure.pdb
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\bin\Debug\net8.0\MISA.AMIS.SX.Core.dll
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\bin\Debug\net8.0\MISA.AMIS.SX.Core.pdb
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\MISA.AMI.35875A52.Up2Date
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\MISA.AMIS.SX.Infrastructure.dll
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\refint\MISA.AMIS.SX.Infrastructure.dll
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\MISA.AMIS.SX.Infrastructure.pdb
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Infrastructure\obj\Debug\net8.0\ref\MISA.AMIS.SX.Infrastructure.dll

@@ -1,0 +1,22 @@
+﻿using System;
+
+namespace MISA.AMIS.SX.Core.DTOs
+{
+    /// <summary>
+    /// N?i dung hàm
+    /// </summary>
+    /// Ch?c n?ng: DTO dùng ?? t?o m?i ca làm vi?c
+    /// Created by : PTThe (06/06/2024)
+    public class ShiftCreateDto
+    {
+        public Guid TenantId { get; set; }
+        public string ShiftCode { get; set; } = string.Empty;
+        public string ShiftName { get; set; } = string.Empty;
+        public TimeSpan StartTime { get; set; }
+        public TimeSpan EndTime { get; set; }
+        public TimeSpan? BreakStartTime { get; set; }
+        public TimeSpan? BreakEndTime { get; set; }
+        public string? Description { get; set; }
+        public int Status { get; set; } = 1;
+    }
+}

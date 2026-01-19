@@ -1,0 +1,1513 @@
+{
+	"info": {
+		"_postman_id": "shift-api-complete-collection",
+		"name": "Shift API - Complete Collection",
+		"description": "Complete API collection for Shift management with CRUD, Search, Filter, Advanced Filter, Sort operations",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:7074",
+			"type": "string"
+		},
+		{
+			"key": "tenant_id",
+			"value": "11111111-1111-1111-1111-111111111111",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "22222222-2222-2222-2222-222222222222",
+			"type": "string"
+		},
+		{
+			"key": "shift_id",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. CRUD Operations",
+			"item": [
+				{
+					"name": "1.1 Get All Shifts (Basic)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "pageIndex",
+									"value": "1",
+									"description": "Page number (default: 1)"
+								},
+								{
+									"key": "pageSize",
+									"value": "20",
+									"description": "Items per page (default: 20)"
+								}
+							]
+						},
+						"description": "Get all shifts with basic pagination"
+					},
+					"response": []
+				},
+				{
+					"name": "1.2 Get Shift By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts/{{shift_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"{{shift_id}}"
+							]
+						},
+						"description": "Get single shift by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "1.3 Create Shift",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.data && response.data.id) {",
+									"        pm.collectionVariables.set(\"shift_id\", response.data.id);",
+									"        console.log(\"Shift ID saved: \" + response.data.id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shiftCode\": \"CA_SANG\",\n  \"shiftName\": \"Ca sáng\",\n  \"startTime\": \"08:00:00\",\n  \"endTime\": \"12:00:00\",\n  \"breakStartTime\": \"09:30:00\",\n  \"breakEndTime\": \"09:45:00\",\n  \"workingHour\": 3.75,\n  \"breakHour\": 0.25,\n  \"description\": \"Ca làm vi?c bu?i sáng\",\n  \"status\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							]
+						},
+						"description": "Create new shift"
+					},
+					"response": []
+				},
+				{
+					"name": "1.4 Update Shift",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shiftCode\": \"CA_SANG\",\n  \"shiftName\": \"Ca sáng (Updated)\",\n  \"startTime\": \"08:00:00\",\n  \"endTime\": \"12:30:00\",\n  \"breakStartTime\": \"09:30:00\",\n  \"breakEndTime\": \"09:45:00\",\n  \"workingHour\": 4.25,\n  \"breakHour\": 0.25,\n  \"description\": \"Ca làm vi?c bu?i sáng - Updated\",\n  \"status\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/{{shift_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"{{shift_id}}"
+							]
+						},
+						"description": "Update existing shift"
+					},
+					"response": []
+				},
+				{
+					"name": "1.5 Delete Shifts (Bulk)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?ids={{shift_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "ids",
+									"value": "{{shift_id}}",
+									"description": "Comma-separated list of GUIDs"
+								}
+							]
+						},
+						"description": "Soft delete multiple shifts (bulk delete)"
+					},
+					"response": []
+				},
+				{
+					"name": "1.6 Update Status (Bulk)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ids\": [\n    \"{{shift_id}}\"\n  ],\n  \"status\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"status"
+							]
+						},
+						"description": "Update status for multiple shifts (0: Inactive, 1: Active)"
+					},
+					"response": []
+				}
+			],
+			"description": "Basic CRUD operations for Shift management"
+		},
+		{
+			"name": "2. Search & Filter (Basic)",
+			"item": [
+				{
+					"name": "2.1 Search by Text (q parameter)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?q=sáng&pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "sáng",
+									"description": "Search text (searches in ShiftCode, ShiftName, Description)"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Search shifts by text in ShiftCode, ShiftName, or Description"
+					},
+					"response": []
+				},
+				{
+					"name": "2.2 Filter by Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?status=1&pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "1",
+									"description": "Filter by status (0: Inactive, 1: Active)"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Filter shifts by status"
+					},
+					"response": []
+				},
+				{
+					"name": "2.3 Search + Filter Combined",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?q=CA&status=1&pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "CA",
+									"description": "Search text"
+								},
+								{
+									"key": "status",
+									"value": "1",
+									"description": "Filter by active status"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Combine search text with status filter"
+					},
+					"response": []
+				}
+			],
+			"description": "Basic search and filter operations"
+		},
+		{
+			"name": "3. Sorting",
+			"item": [
+				{
+					"name": "3.1 Sort by ShiftCode (ASC)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?sortBy=ShiftCode&sortDir=asc&pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "sortBy",
+									"value": "ShiftCode",
+									"description": "Column to sort by"
+								},
+								{
+									"key": "sortDir",
+									"value": "asc",
+									"description": "Sort direction (asc/desc)"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Sort shifts by ShiftCode ascending"
+					},
+					"response": []
+				},
+				{
+					"name": "3.2 Sort by ShiftName (DESC)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?sortBy=ShiftName&sortDir=desc&pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "sortBy",
+									"value": "ShiftName",
+									"description": "Column to sort by"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc",
+									"description": "Sort direction (asc/desc)"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Sort shifts by ShiftName descending"
+					},
+					"response": []
+				},
+				{
+					"name": "3.3 Sort by WorkingHour (DESC)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?sortBy=WorkingHour&sortDir=desc&pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "sortBy",
+									"value": "WorkingHour",
+									"description": "Sort by working hours"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc",
+									"description": "Descending order"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Sort shifts by WorkingHour descending"
+					},
+					"response": []
+				},
+				{
+					"name": "3.4 Sort by CreatedAt (DESC)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?sortBy=CreatedAt&sortDir=desc&pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "sortBy",
+									"value": "CreatedAt",
+									"description": "Sort by creation date"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc",
+									"description": "Latest first"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Sort shifts by creation date (newest first)"
+					},
+					"response": []
+				},
+				{
+					"name": "3.5 Search + Filter + Sort Combined",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?q=CA&status=1&sortBy=WorkingHour&sortDir=desc&pageIndex=1&pageSize=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "CA",
+									"description": "Search text"
+								},
+								{
+									"key": "status",
+									"value": "1",
+									"description": "Active only"
+								},
+								{
+									"key": "sortBy",
+									"value": "WorkingHour",
+									"description": "Sort by working hours"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc",
+									"description": "Descending"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Combine search, filter, and sort in one request"
+					},
+					"response": []
+				}
+			],
+			"description": "Sorting operations on different columns"
+		},
+		{
+			"name": "4. Advanced Filter",
+			"item": [
+				{
+					"name": "4.1 Filter: ShiftCode Contains 'CA'",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"ShiftCode\",\n      \"operator\": 0,\n      \"value\": \"CA\"\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Filter shifts where ShiftCode contains 'CA' (operator 0 = Contains)"
+					},
+					"response": []
+				},
+				{
+					"name": "4.2 Filter: Status = Active",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"Status\",\n      \"operator\": 4,\n      \"value\": 1\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Filter shifts where Status equals 1 (Active) - operator 4 = Equals"
+					},
+					"response": []
+				},
+				{
+					"name": "4.3 Filter: WorkingHour >= 8",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": 7,\n      \"value\": 8.0\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Filter shifts where WorkingHour >= 8 (operator 7 = GreaterThanOrEqual)"
+					},
+					"response": []
+				},
+				{
+					"name": "4.4 Filter: WorkingHour Range (7.5 to 9)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": 7,\n      \"value\": 7.5\n    },\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": 9,\n      \"value\": 9.0\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Filter shifts where 7.5 <= WorkingHour <= 9 (operator 7 = >=, operator 9 = <=)"
+					},
+					"response": []
+				},
+				{
+					"name": "4.5 Filter: Multiple Conditions + Sort",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"ShiftCode\",\n      \"operator\": 0,\n      \"value\": \"CA\"\n    },\n    {\n      \"field\": \"Status\",\n      \"operator\": 4,\n      \"value\": 1\n    },\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": 7,\n      \"value\": 4.0\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"sortBy\": \"WorkingHour\",\n  \"sortDir\": \"desc\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Complex filter: ShiftCode contains 'CA' AND Status = Active AND WorkingHour >= 4, sorted by WorkingHour DESC"
+					},
+					"response": []
+				},
+				{
+					"name": "4.6 Filter: ShiftCode StartsWith 'CA_'",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"ShiftCode\",\n      \"operator\": 2,\n      \"value\": \"CA_\"\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Filter shifts where ShiftCode starts with 'CA_' (operator 2 = StartsWith)"
+					},
+					"response": []
+				},
+				{
+					"name": "4.7 Filter: ShiftName EndsWith 'sáng'",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"ShiftName\",\n      \"operator\": 3,\n      \"value\": \"sáng\"\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Filter shifts where ShiftName ends with 'sáng' (operator 3 = EndsWith)"
+					},
+					"response": []
+				},
+				{
+					"name": "4.8 Filter: BreakHour < 1",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"BreakHour\",\n      \"operator\": 8,\n      \"value\": 1.0\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Filter shifts where BreakHour < 1 (operator 8 = LessThan)"
+					},
+					"response": []
+				}
+			],
+			"description": "Advanced filtering with 14 operators: Contains, NotContains, StartsWith, EndsWith, Equals, NotEquals, GreaterThan, GreaterThanOrEqual, LessThan, LessThanOrEqual, In, NotIn, IsNull, IsNotNull"
+		},
+		{
+			"name": "5. Pagination Examples",
+			"item": [
+				{
+					"name": "5.1 First Page (20 items)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get first page with 20 items"
+					},
+					"response": []
+				},
+				{
+					"name": "5.2 Second Page (20 items)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?pageIndex=2&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "pageIndex",
+									"value": "2"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get second page with 20 items"
+					},
+					"response": []
+				},
+				{
+					"name": "5.3 Custom Page Size (10 items)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?pageIndex=1&pageSize=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get page with custom size (10 items)"
+					},
+					"response": []
+				},
+				{
+					"name": "5.4 Large Page Size (50 items)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?pageIndex=1&pageSize=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Get page with large size (50 items)"
+					},
+					"response": []
+				}
+			],
+			"description": "Pagination examples with different page sizes"
+		},
+		{
+			"name": "6. Real-world Scenarios",
+			"item": [
+				{
+					"name": "6.1 Active Morning Shifts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?q=sáng&status=1&sortBy=StartTime&sortDir=asc&pageIndex=1&pageSize=20",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "sáng",
+									"description": "Search for morning shifts"
+								},
+								{
+									"key": "status",
+									"value": "1",
+									"description": "Active only"
+								},
+								{
+									"key": "sortBy",
+									"value": "StartTime",
+									"description": "Sort by start time"
+								},
+								{
+									"key": "sortDir",
+									"value": "asc",
+									"description": "Earliest first"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Get all active morning shifts sorted by start time"
+					},
+					"response": []
+				},
+				{
+					"name": "6.2 Long Shifts (>= 8 hours)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": 7,\n      \"value\": 8.0\n    },\n    {\n      \"field\": \"Status\",\n      \"operator\": 4,\n      \"value\": 1\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"sortBy\": \"WorkingHour\",\n  \"sortDir\": \"desc\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Find active shifts with working hours >= 8, sorted by duration"
+					},
+					"response": []
+				},
+				{
+					"name": "6.3 Shifts with Short Breaks",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"BreakHour\",\n      \"operator\": 9,\n      \"value\": 0.5\n    },\n    {\n      \"field\": \"Status\",\n      \"operator\": 4,\n      \"value\": 1\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"sortBy\": \"BreakHour\",\n  \"sortDir\": \"asc\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Find shifts with break time <= 30 minutes (0.5 hours)"
+					},
+					"response": []
+				},
+				{
+					"name": "6.4 Recently Created Shifts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/shifts?sortBy=CreatedAt&sortDir=desc&pageIndex=1&pageSize=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts"
+							],
+							"query": [
+								{
+									"key": "sortBy",
+									"value": "CreatedAt",
+									"description": "Sort by creation date"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc",
+									"description": "Newest first"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get 10 most recently created shifts"
+					},
+					"response": []
+				},
+				{
+					"name": "6.5 Standard Work Shifts (7-9 hours)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "X-User-Id",
+								"value": "{{user_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filters\": [\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": 7,\n      \"value\": 7.0\n    },\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": 9,\n      \"value\": 9.0\n    },\n    {\n      \"field\": \"Status\",\n      \"operator\": 4,\n      \"value\": 1\n    }\n  ],\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"sortBy\": \"ShiftCode\",\n  \"sortDir\": \"asc\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shifts/filter",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shifts",
+								"filter"
+							]
+						},
+						"description": "Find standard work shifts between 7 and 9 hours"
+					},
+					"response": []
+				}
+			],
+			"description": "Real-world usage scenarios combining multiple features"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-set headers for all requests",
+					"pm.request.headers.add({",
+					"    key: 'X-Tenant-Id',",
+					"    value: pm.collectionVariables.get('tenant_id')",
+					"});",
+					"pm.request.headers.add({",
+					"    key: 'X-User-Id',",
+					"    value: pm.collectionVariables.get('user_id')",
+					"});"
+				]
+			}
+		}
+	]
+}

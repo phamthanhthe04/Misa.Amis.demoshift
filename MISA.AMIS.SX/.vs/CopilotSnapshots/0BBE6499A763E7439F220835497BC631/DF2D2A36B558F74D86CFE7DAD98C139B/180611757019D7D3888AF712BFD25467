@@ -1,0 +1,52 @@
+﻿using System.Data;
+using MySqlConnector;
+using MISA.AMIS.SX.Core.Interfaces;
+using MISA.AMIS.SX.Infrastructure.Repositories;
+using MISA.AMIS.SX.Api.Services;
+using Newtonsoft.Json.Serialization;
+using MISA.AMIS.SX.Api.Middleware;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers()
+    .AddNewtonsoftJson(options =>
+    {
+        options.SerializerSettings.ContractResolver = new DefaultContractResolver
+        {
+            NamingStrategy = new SnakeCaseNamingStrategy()
+        };
+    });
+// register connection factory
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddSingleton<Func<IDbConnection>>(() => new MySqlConnection(connectionString));
+// register repositories and services
+builder.Services.AddScoped<IShiftRepository, ShiftRepository>();
+builder.Services.AddScoped<IShiftService, ShiftService>();
+
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+
+// Global exception middleware
+app.UseMiddleware<ExceptionMiddleware>();
+
+// Tenant middleware to read headers
+app.UseMiddleware<TenantMiddleware>();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();

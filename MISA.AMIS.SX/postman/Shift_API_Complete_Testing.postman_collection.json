@@ -1,0 +1,1026 @@
+{
+	"info": {
+		"name": "Shift API - Complete Testing & FE Integration",
+		"description": "Collection ??y ?? cho test backend và tích h?p frontend\n\n## Các ch?c n?ng:\n- ? CRUD (Create, Read, Update, Delete)\n- ? Tìm ki?m (Search)\n- ? S?p x?p (Sort)\n- ? L?c nâng cao (Advanced Filter)\n- ? Bulk Actions (Update Status, Delete nhi?u)\n\n## Headers b?t bu?c:\n- `X-Tenant-Id`: GUID c?a tenant\n- `X-User-Id`: GUID c?a user (optional, có default)\n\n## Base URL:\n- Local: `http://localhost:7074`\n- HTTPS: `https://localhost:7075`",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. CRUD Operations",
+			"item": [
+				{
+					"name": "1.1. Get All Shifts (Pagination)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?pageIndex=1&pageSize=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "pageIndex",
+									"value": "1",
+									"description": "Trang hi?n t?i (b?t ??u t? 1)"
+								},
+								{
+									"key": "pageSize",
+									"value": "20",
+									"description": "S? b?n ghi m?i trang"
+								}
+							]
+						},
+						"description": "L?y danh sách ca làm vi?c có phân trang\n\n### Response:\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"items\": [...],\n    \"totalCount\": 100,\n    \"pageIndex\": 1,\n    \"pageSize\": 20\n  }\n}\n```"
+					}
+				},
+				{
+					"name": "1.2. Get Shift By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/{{shift_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "{{shift_id}}"]
+						},
+						"description": "L?y chi ti?t m?t ca làm vi?c theo ID\n\n### Response:\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"guid\",\n    \"shiftCode\": \"CA_SANG\",\n    \"shiftName\": \"Ca sáng\",\n    \"startTime\": \"08:00:00\",\n    \"endTime\": \"12:00:00\",\n    \"workingHour\": 4.0,\n    \"status\": 1,\n    \"createdByName\": \"Ph?m Th?\",\n    \"createdAt\": \"2025-01-17T08:00:00Z\"\n  }\n}\n```"
+					}
+				},
+				{
+					"name": "1.3. Create New Shift",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shiftCode\": \"CA_SANG_NEW\",\n  \"shiftName\": \"Ca sáng m?i\",\n  \"startTime\": \"08:00:00\",\n  \"endTime\": \"12:00:00\",\n  \"breakStartTime\": \"09:00:00\",\n  \"breakEndTime\": \"09:15:00\",\n  \"workingHour\": 0,\n  \"breakHour\": 0,\n  \"description\": \"Ca làm vi?c bu?i sáng\",\n  \"status\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"]
+						},
+						"description": "T?o ca làm vi?c m?i\n\n### Request Body:\n- `shiftCode` (required): Mã ca làm vi?c\n- `shiftName` (required): Tên ca làm vi?c\n- `startTime` (required): Gi? vào ca (HH:mm:ss)\n- `endTime` (required): Gi? h?t ca (HH:mm:ss)\n- `breakStartTime` (optional): Gi? b?t ??u ngh?\n- `breakEndTime` (optional): Gi? k?t thúc ngh?\n- `workingHour` (optional): ?? 0 s? t? ??ng tính\n- `breakHour` (optional): ?? 0 s? t? ??ng tính\n- `description` (optional): Mô t?\n- `status` (required): 1 = Ho?t ??ng, 0 = Ng?ng\n\n### Response:\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"new-guid\",\n    \"shiftCode\": \"CA_SANG_NEW\",\n    ...\n  },\n  \"message\": \"Created successfully\"\n}\n```"
+					}
+				},
+				{
+					"name": "1.4. Update Shift",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shiftCode\": \"CA_SANG_UPDATED\",\n  \"shiftName\": \"Ca sáng (?ã c?p nh?t)\",\n  \"startTime\": \"08:00:00\",\n  \"endTime\": \"12:30:00\",\n  \"breakStartTime\": \"09:00:00\",\n  \"breakEndTime\": \"09:15:00\",\n  \"workingHour\": 0,\n  \"breakHour\": 0,\n  \"description\": \"Mô t? ?ã c?p nh?t\",\n  \"status\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/{{shift_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "{{shift_id}}"]
+						},
+						"description": "C?p nh?t ca làm vi?c theo ID\n\n### Request Body: Gi?ng nh? Create\n\n### Response:\n```json\n{\n  \"success\": true,\n  \"data\": {...},\n  \"message\": \"Updated successfully\"\n}\n```"
+					}
+				},
+				{
+					"name": "1.5. Delete Single Shift",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?ids={{shift_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "ids",
+									"value": "{{shift_id}}",
+									"description": "ID c?a shift c?n xóa"
+								}
+							]
+						},
+						"description": "Xóa m?m m?t ca làm vi?c (set status = 0)\n\n### Response:\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"deleted\": 1\n  }\n}\n```"
+					}
+				},
+				{
+					"name": "1.6. Delete Multiple Shifts",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?ids=guid1&ids=guid2&ids=guid3",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "ids",
+									"value": "guid1"
+								},
+								{
+									"key": "ids",
+									"value": "guid2"
+								},
+								{
+									"key": "ids",
+									"value": "guid3"
+								}
+							]
+						},
+						"description": "Xóa nhi?u ca làm vi?c cùng lúc\n\n### Response:\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"deleted\": 3\n  }\n}\n```"
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Search & Sort",
+			"item": [
+				{
+					"name": "2.1. Search by Keyword (q)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?q=sang&pageIndex=1&pageSize=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "q",
+									"value": "sang",
+									"description": "T? khóa tìm ki?m (search trong ShiftCode, ShiftName, Status text)"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Tìm ki?m ca làm vi?c theo t? khóa\n\n### Tìm ki?m trong các tr??ng:\n- ? Mã ca (ShiftCode)\n- ? Tên ca (ShiftName)\n- ? Tr?ng thái (Status - d??i d?ng text)\n\n### Response: Gi?ng Get All"
+					}
+				},
+				{
+					"name": "2.2. Search with Filter Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?q=ca&status=1&pageIndex=1&pageSize=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "q",
+									"value": "ca",
+									"description": "T? khóa tìm ki?m"
+								},
+								{
+									"key": "status",
+									"value": "1",
+									"description": "L?c theo tr?ng thái: 1=Ho?t ??ng, 0=Ng?ng"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Tìm ki?m k?t h?p v?i l?c tr?ng thái\n\n### Parameters:\n- `q`: T? khóa\n- `status`: 1 (Ho?t ??ng) ho?c 0 (Ng?ng)"
+					}
+				},
+				{
+					"name": "2.3. Sort Ascending",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?sortBy=ShiftCode&sortDir=asc&pageIndex=1&pageSize=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "sortBy",
+									"value": "ShiftCode",
+									"description": "Tên c?t c?n sort (ShiftCode, ShiftName, StartTime, EndTime, WorkingHour, Status, CreatedAt, UpdatedAt)"
+								},
+								{
+									"key": "sortDir",
+									"value": "asc",
+									"description": "H??ng sort: asc (t?ng d?n) ho?c desc (gi?m d?n)"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "S?p x?p t?ng d?n theo Mã ca\n\n### Các c?t có th? sort:\n- ? ShiftCode\n- ? ShiftName\n- ? StartTime\n- ? EndTime\n- ? BreakStartTime\n- ? BreakEndTime\n- ? WorkingHour\n- ? BreakHour\n- ? Status\n- ? CreatedAt\n- ? UpdatedAt"
+					}
+				},
+				{
+					"name": "2.4. Sort Descending",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?sortBy=WorkingHour&sortDir=desc&pageIndex=1&pageSize=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "sortBy",
+									"value": "WorkingHour",
+									"description": "Sort theo T?ng gi? làm"
+								},
+								{
+									"key": "sortDir",
+									"value": "desc",
+									"description": "Gi?m d?n"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "S?p x?p gi?m d?n theo T?ng gi? làm"
+					}
+				},
+				{
+					"name": "2.5. No Sort (sortBy=none)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?sortBy=none&pageIndex=1&pageSize=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "sortBy",
+									"value": "none",
+									"description": "Không s?p x?p (th? t? t? nhiên t? DB)"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Không s?p x?p - hi?n th? theo th? t? t? nhiên t? database"
+					}
+				},
+				{
+					"name": "2.6. Search + Sort + Filter Combined",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?q=ca&status=1&sortBy=ShiftCode&sortDir=asc&pageIndex=1&pageSize=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "q",
+									"value": "ca"
+								},
+								{
+									"key": "status",
+									"value": "1"
+								},
+								{
+									"key": "sortBy",
+									"value": "ShiftCode"
+								},
+								{
+									"key": "sortDir",
+									"value": "asc"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "K?t h?p tìm ki?m + l?c + s?p x?p"
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Advanced Filter",
+			"item": [
+				{
+					"name": "3.1. Filter - Contains (Ch?a)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"ShiftCode\",\n      \"operator\": \"Contains\",\n      \"value\": \"SANG\"\n    }\n  ],\n  \"sortBy\": \"ShiftCode\",\n  \"sortDir\": \"asc\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c các shift có Mã ca **CH?A** \"SANG\"\n\n### FilterOperator:\n- `Contains` - Ch?a\n\n### Response: Gi?ng Get All"
+					}
+				},
+				{
+					"name": "3.2. Filter - NotContains (Không ch?a)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"ShiftName\",\n      \"operator\": \"NotContains\",\n      \"value\": \"t?i\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c các shift có Tên ca **KHÔNG CH?A** \"t?i\""
+					}
+				},
+				{
+					"name": "3.3. Filter - StartsWith (B?t ??u v?i)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"ShiftCode\",\n      \"operator\": \"StartsWith\",\n      \"value\": \"CA_\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c các shift có Mã ca **B?T ??U V?I** \"CA_\""
+					}
+				},
+				{
+					"name": "3.4. Filter - EndsWith (K?t thúc v?i)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"ShiftCode\",\n      \"operator\": \"EndsWith\",\n      \"value\": \"_SANG\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c các shift có Mã ca **K?T THÚC V?I** \"_SANG\""
+					}
+				},
+				{
+					"name": "3.5. Filter - Equals (B?ng)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"Status\",\n      \"operator\": \"Equals\",\n      \"value\": 1\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c các shift có Tr?ng thái = 1 (?ang ho?t ??ng)\n\n### Dùng cho Dropdown Status:\n- value: 1 = ?ang ho?t ??ng\n- value: 0 = Ng?ng ho?t ??ng"
+					}
+				},
+				{
+					"name": "3.6. Filter - NotEquals (Khác)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"ShiftCode\",\n      \"operator\": \"NotEquals\",\n      \"value\": \"CA_SANG\"\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c các shift có Mã ca **KHÁC** \"CA_SANG\""
+					}
+				},
+				{
+					"name": "3.7. Filter - Number GreaterThan (>)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": \"GreaterThan\",\n      \"value\": 8\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c các shift có T?ng gi? làm **>** 8 gi?"
+					}
+				},
+				{
+					"name": "3.8. Filter - Number GreaterThanOrEqual (>=)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": \"GreaterThanOrEqual\",\n      \"value\": 8\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c các shift có T?ng gi? làm **>=** 8 gi?"
+					}
+				},
+				{
+					"name": "3.9. Filter - Number LessThan (<)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"BreakHour\",\n      \"operator\": \"LessThan\",\n      \"value\": 1\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c các shift có T?ng gi? ngh? **<** 1 gi?"
+					}
+				},
+				{
+					"name": "3.10. Filter - Multiple Conditions (AND)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": [\n    {\n      \"field\": \"ShiftCode\",\n      \"operator\": \"Contains\",\n      \"value\": \"CA\"\n    },\n    {\n      \"field\": \"Status\",\n      \"operator\": \"Equals\",\n      \"value\": 1\n    },\n    {\n      \"field\": \"WorkingHour\",\n      \"operator\": \"GreaterThanOrEqual\",\n      \"value\": 8\n    }\n  ],\n  \"sortBy\": \"ShiftCode\",\n  \"sortDir\": \"asc\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "L?c k?t h?p nhi?u ?i?u ki?n (AND logic):\n- Mã ca ch?a \"CA\" VÀ\n- Tr?ng thái = 1 VÀ\n- T?ng gi? làm >= 8"
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Bulk Actions",
+			"item": [
+				{
+					"name": "4.1. Bulk Update Status - Activate",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ids\": [\n    \"guid-1\",\n    \"guid-2\",\n    \"guid-3\"\n  ],\n  \"status\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "status"]
+						},
+						"description": "C?p nh?t tr?ng thái hàng lo?t - **Kích ho?t**\n\n### Request Body:\n```json\n{\n  \"ids\": [\"guid1\", \"guid2\", ...],\n  \"status\": 1  // 1 = Ho?t ??ng\n}\n```\n\n### Response:\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"updated\": 3\n  }\n}\n```"
+					}
+				},
+				{
+					"name": "4.2. Bulk Update Status - Deactivate",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ids\": [\n    \"guid-1\",\n    \"guid-2\",\n    \"guid-3\"\n  ],\n  \"status\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "status"]
+						},
+						"description": "C?p nh?t tr?ng thái hàng lo?t - **Ng?ng ho?t ??ng**\n\n### Request Body:\n```json\n{\n  \"ids\": [\"guid1\", \"guid2\", ...],\n  \"status\": 0  // 0 = Ng?ng\n}\n```"
+					}
+				},
+				{
+					"name": "4.3. Bulk Delete",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?ids=guid-1&ids=guid-2&ids=guid-3",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "ids",
+									"value": "guid-1"
+								},
+								{
+									"key": "ids",
+									"value": "guid-2"
+								},
+								{
+									"key": "ids",
+									"value": "guid-3"
+								}
+							]
+						},
+						"description": "Xóa hàng lo?t nhi?u ca làm vi?c\n\n### Query Params:\n- `ids`: L?p l?i nhi?u l?n v?i t?ng ID\n\n### Response:\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"deleted\": 3\n  }\n}\n```"
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Edge Cases & Error Handling",
+			"item": [
+				{
+					"name": "5.1. Missing Tenant Header (Error)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"]
+						},
+						"description": "Test tr??ng h?p thi?u header X-Tenant-Id\n\n### Expected Response:\n```json\n{\n  \"success\": false,\n  \"message\": \"Missing tenant header\",\n  \"statusCode\": 400\n}\n```"
+					}
+				},
+				{
+					"name": "5.2. Not Found Shift (Error)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/00000000-0000-0000-0000-000000000000",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "00000000-0000-0000-0000-000000000000"]
+						},
+						"description": "Test tr??ng h?p không tìm th?y shift\n\n### Expected Response:\n```json\n{\n  \"success\": false,\n  \"message\": \"Not Found\",\n  \"statusCode\": 404\n}\n```"
+					}
+				},
+				{
+					"name": "5.3. Duplicate ShiftCode (Error)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shiftCode\": \"CA_SANG\",\n  \"shiftName\": \"Ca trùng\",\n  \"startTime\": \"08:00:00\",\n  \"endTime\": \"12:00:00\",\n  \"status\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"]
+						},
+						"description": "Test t?o shift v?i mã ?ã t?n t?i\n\n### Expected Response:\n```json\n{\n  \"success\": false,\n  \"message\": \"Mã ca làm vi?c ?ã t?n t?i\",\n  \"statusCode\": 400\n}\n```"
+					}
+				},
+				{
+					"name": "5.4. Invalid Sort Column (Fallback)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/Shifts?sortBy=InvalidColumn&sortDir=asc&pageIndex=1&pageSize=20",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts"],
+							"query": [
+								{
+									"key": "sortBy",
+									"value": "InvalidColumn",
+									"description": "C?t không t?n t?i ho?c không sortable"
+								},
+								{
+									"key": "sortDir",
+									"value": "asc"
+								},
+								{
+									"key": "pageIndex",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						},
+						"description": "Test sort v?i c?t không h?p l?\n\n### Expected: Fallback v? sort m?c ??nh (created_at DESC)"
+					}
+				},
+				{
+					"name": "5.5. Empty Filter Array",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pageIndex\": 1,\n  \"pageSize\": 20,\n  \"filters\": []\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Shifts/filter",
+							"host": ["{{base_url}}"],
+							"path": ["api", "Shifts", "filter"]
+						},
+						"description": "Test advanced filter v?i m?ng filters r?ng\n\n### Expected: Tr? v? t?t c? shifts (nh? Get All)"
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:7074",
+			"type": "string"
+		},
+		{
+			"key": "shift_id",
+			"value": "fb05c5e9-f3a5-11f0-b3de-005056c00001",
+			"type": "string"
+		},
+		{
+			"key": "tenant_id",
+			"value": "fb01426a-f3a5-11f0-b3de-005056c00001",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "fb02a258-f3a5-11f0-b3de-005056c00001",
+			"type": "string"
+		}
+	]
+}

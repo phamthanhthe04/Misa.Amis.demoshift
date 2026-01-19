@@ -1,0 +1,20 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace MISA.AMIS.SX.Core.DTOs
+{
+    /// <summary>
+    /// DTO dùng để tạo mới ca làm việc (Request)
+    /// Kế thừa ShiftInputDto để tái sử dụng validation và properties
+    /// </summary>
+    public class ShiftCreateDto : ShiftInputDto
+    {
+        // ⭐ All properties inherited from ShiftInputDto:
+        // - ShiftCode, ShiftName (with validation)
+        // - StartTime, EndTime, BreakStartTime, BreakEndTime
+        // - WorkingHour, BreakHour
+        // - Description, Status
+        
+        // Không cần thêm properties nào - tất cả đã có trong base class
+    }
+}

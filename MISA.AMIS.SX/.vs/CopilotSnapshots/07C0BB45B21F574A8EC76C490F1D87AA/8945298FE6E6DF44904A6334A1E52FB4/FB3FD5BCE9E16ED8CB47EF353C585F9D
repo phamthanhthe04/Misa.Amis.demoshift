@@ -1,0 +1,63 @@
+﻿using System;
+using System.Threading.Tasks;
+using MISA.AMIS.SX.Core.DTOs;
+using MISA.AMIS.SX.Core.Entities;
+using System.Collections.Generic;
+
+namespace MISA.AMIS.SX.Core.Interfaces
+{
+    /// <summary>
+    /// N?i dung hàm
+    /// </summary>
+    /// Ch?c n?ng: Repository cho Shift
+    /// Created by : PTThe (06/06/2024)
+    public interface IShiftRepository
+    {
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: L?y danh sách phân trang v?i l?c và s?p x?p
+        /// Created by : PTThe (06/06/2024)
+        Task<PagedResult<ShiftDto>> GetAllAsync(Guid tenantId, int pageIndex, int pageSize, string? q = null, int? status = null, string? sortBy = null, string? sortDir = null);
+
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: L?y theo id
+        /// Created by : PTThe (06/06/2024)
+        Task<Shift?> GetByIdAsync(Guid tenantId, Guid id);
+
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: Thêm m?i
+        /// Created by : PTThe (06/06/2024)
+        Task<Shift> AddAsync(Shift entity);
+
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: C?p nh?t
+        /// Created by : PTThe (06/06/2024)
+        Task<Shift> UpdateAsync(Shift entity);
+
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: Xóa (soft)
+        /// Created by : PTThe (06/06/2024)
+        Task<int> DeleteAsync(Guid tenantId, IEnumerable<Guid> ids, Guid deletedBy);
+
+        /// <summary>
+        /// N?i dung hàm
+        /// </summary>
+        /// Ch?c n?ng: Ki?m tra trùng mã
+        /// Created by : PTThe (06/06/2024)
+        Task<bool> ExistsByCodeAsync(Guid tenantId, string shiftCode, Guid? excludeId = null);
+
+        /// <summary>
+        /// Bulk update status for multiple shifts
+        /// </summary>
+        Task<int> UpdateStatusAsync(Guid tenantId, IEnumerable<Guid> ids, int status, Guid updatedBy);
+    }
+}

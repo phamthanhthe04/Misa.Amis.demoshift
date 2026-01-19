@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "2U1HCGQOG38=",
+  "success": true,
+  "projectFilePath": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ACER\\.nuget\\packages\\dapper\\2.1.66\\dapper.2.1.66.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,54 @@
+﻿using System.Net;
+using Microsoft.AspNetCore.Http;
+using MISA.AMIS.SX.Core.Exceptions;
+using System.Text.Json;
+
+namespace MISA.AMIS.SX.Api.Middleware
+{
+    public class ExceptionMiddleware
+    {
+        private readonly RequestDelegate _next;
+        private readonly ILogger<ExceptionMiddleware> _logger;
+
+        public ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddleware> logger)
+        {
+            _next = next;
+            _logger = logger;
+        }
+
+        public async Task InvokeAsync(HttpContext context)
+        {
+            try
+            {
+                await _next(context);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unhandled exception");
+                await HandleExceptionAsync(context, ex);
+            }
+        }
+
+        private static Task HandleExceptionAsync(HttpContext context, Exception exception)
+        {
+            var code = HttpStatusCode.InternalServerError;
+            var message = "An unexpected error occurred";
+
+            if (exception is ArgumentException)
+            {
+                code = HttpStatusCode.BadRequest;
+                message = exception.Message;
+            }
+            else if (exception is KeyNotFoundException || exception is NotFoundException)
+            {
+                code = HttpStatusCode.NotFound;
+                message = exception.Message;
+            }
+
+            context.Response.ContentType = "application/json";
+            context.Response.StatusCode = (int)code;
+            var result = JsonSerializer.Serialize(new { success = false, message });
+            return context.Response.WriteAsync(result);
+        }
+    }
+}

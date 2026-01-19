@@ -1,0 +1,37 @@
+﻿using System;
+
+namespace MISA.AMIS.SX.Core.DTOs
+{
+    /// <summary>
+    /// N?i dung hàm
+    /// </summary>
+    /// Ch?c n?ng: DTO tr? v? cho client
+    /// Created by : PTThe (06/06/2024)
+    public class ShiftDto
+    {
+        public Guid Id { get; set; }
+        public Guid TenantId { get; set; }
+        public string ShiftCode { get; set; } = string.Empty;
+        public string ShiftName { get; set; } = string.Empty;
+        public TimeSpan StartTime { get; set; }
+        public TimeSpan EndTime { get; set; }
+        public TimeSpan? BreakStartTime { get; set; }
+        public TimeSpan? BreakEndTime { get; set; }
+        
+        // ⭐ NEW: Working hours
+        public decimal WorkingHour { get; set; }
+        public decimal BreakHour { get; set; }
+        
+        public string? Description { get; set; }
+        public int Status { get; set; }
+        public bool IsDeleted { get; set; }
+        public Guid CreatedBy { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public Guid? UpdatedBy { get; set; }
+        public DateTime? UpdatedAt { get; set; }
+
+        // Human-readable names for created/updated users
+        public string? CreatedByName { get; set; }
+        public string? UpdatedByName { get; set; }
+    }
+}

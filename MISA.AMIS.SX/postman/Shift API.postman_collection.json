@@ -1,0 +1,212 @@
+{
+  "info": {
+    "_postman_id": "b1a2c3d4-e5f6-7890-abcd-ef0123456789",
+    "name": "MISA AMIS SX - Shift API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Shifts (List)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-Tenant-Id", "value": "{{tenantId}}" },
+          { "key": "X-User-Id", "value": "{{userId}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/shifts?pageIndex=1&pageSize=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","shifts"],
+          "query": [
+            { "key": "pageIndex", "value": "1" },
+            { "key": "pageSize", "value": "10" }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Has items array', function () { var json = pm.response.json(); pm.expect(json.data.items).to.be.an('array'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Shift",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Tenant-Id", "value": "{{tenantId}}" },
+          { "key": "X-User-Id", "value": "{{userId}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tenantId\": \"{{tenantId}}\",\n  \"shiftCode\": \"CA_POSTMAN_{{randomInt}}\",\n  \"shiftName\": \"Postman Shift {{randomInt}}\",\n  \"startTime\": \"09:00:00\",\n  \"endTime\": \"17:00:00\",\n  \"breakStartTime\": null,\n  \"breakEndTime\": null,\n  \"description\": \"Created from Postman\",\n  \"status\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/shifts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","shifts"]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// set a random int to avoid duplicate codes",
+              "if (!pm.environment.get('randomInt')) pm.environment.set('randomInt', Math.floor(Math.random()*10000));",
+              "pm.environment.set('randomInt', Math.floor(Math.random()*10000));"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 201', function () { pm.response.to.have.status(201); });",
+              "var json = pm.response.json();",
+              "if (json && json.data && json.data.id) { pm.environment.set('createdId', json.data.id); }",
+              "pm.test('CreatedId set', function () { pm.expect(pm.environment.get('createdId')).to.not.be.undefined; });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Get Shift by Id",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-Tenant-Id", "value": "{{tenantId}}" },
+          { "key": "X-User-Id", "value": "{{userId}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/shifts/{{createdId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","shifts","{{createdId}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response has id equals createdId', function () { var json = pm.response.json(); pm.expect(json.data.id).to.eql(pm.environment.get('createdId')); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Update Shift",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Tenant-Id", "value": "{{tenantId}}" },
+          { "key": "X-User-Id", "value": "{{userId}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"shiftCode\": \"CA_UPDATED_{{randomInt}}\",\n  \"shiftName\": \"Updated Postman Shift {{randomInt}}\",\n  \"startTime\": \"08:00:00\",\n  \"endTime\": \"16:00:00\",\n  \"breakStartTime\": null,\n  \"breakEndTime\": null,\n  \"description\": \"Updated from Postman\",\n  \"status\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/shifts/{{createdId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","shifts","{{createdId}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json(); pm.test('Updated code matches', function() { pm.expect(json.data.shiftCode).to.include('CA_UPDATED_'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Bulk Update Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Tenant-Id", "value": "{{tenantId}}" },
+          { "key": "X-User-Id", "value": "{{userId}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ids\": [\"{{createdId}}\"],\n  \"status\": 0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/shifts/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","shifts","status"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json(); pm.test('Updated count is number', function() { pm.expect(json.data.updated).to.be.a('number'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Delete Shift(s)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "X-Tenant-Id", "value": "{{tenantId}}" },
+          { "key": "X-User-Id", "value": "{{userId}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/shifts?ids={{createdId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","shifts"],
+          "query": [
+            { "key": "ids", "value": "{{createdId}}" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json(); pm.test('Deleted count is number', function() { pm.expect(json.data.deleted).to.be.a('number'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "response": []
+    }
+  ]
+}

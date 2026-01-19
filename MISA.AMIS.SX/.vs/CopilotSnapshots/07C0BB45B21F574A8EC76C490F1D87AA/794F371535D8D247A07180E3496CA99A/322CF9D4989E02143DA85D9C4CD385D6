@@ -1,0 +1,194 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using MISA.AMIS.SX.Core.DTOs;
+using MISA.AMIS.SX.Core.Entities;
+using MISA.AMIS.SX.Core.Interfaces;
+
+namespace MISA.AMIS.SX.Api.Services
+{
+    /// <summary>
+    /// N?i dung hàm
+    /// </summary>
+    /// Ch?c n?ng: Implementation of business logic for shifts
+    /// Created by : PTThe (06/06/2024)
+    public class ShiftService : IShiftService
+    {
+        private readonly IShiftRepository _repository;
+
+        public ShiftService(IShiftRepository repository)
+        {
+            _repository = repository;
+        }
+
+        public async Task<PagedResult<ShiftDto>> GetAllAsync(Guid tenantId, int pageIndex, int pageSize, string? q = null, int? status = null, string? sortBy = null, string? sortDir = null)
+        {
+            return await _repository.GetAllAsync(tenantId, pageIndex, pageSize, q, status, sortBy, sortDir);
+        }
+
+        public async Task<Shift?> GetByIdAsync(Guid tenantId, Guid id)
+        {
+            return await _repository.GetByIdAsync(tenantId, id);
+        }
+
+        public async Task<Shift> CreateAsync(Guid tenantId, Shift entity, Guid createdBy)
+        {
+            // Basic validations
+            if (entity == null) throw new ArgumentNullException(nameof(entity));
+            if (string.IsNullOrWhiteSpace(entity.ShiftCode)) throw new ArgumentException("ShiftCode is required");
+            if (string.IsNullOrWhiteSpace(entity.ShiftName)) throw new ArgumentException("ShiftName is required");
+
+            var exists = await _repository.ExistsByCodeAsync(tenantId, entity.ShiftCode);
+            if (exists) throw new ArgumentException("ShiftCode already exists");
+
+            // Time validation: break within work time
+            if (entity.BreakStartTime.HasValue && entity.BreakEndTime.HasValue)
+            {
+                if (!(entity.BreakStartTime.Value >= entity.StartTime && entity.BreakEndTime.Value <= entity.EndTime))
+                {
+                    throw new ArgumentException("Break times must be within work time range");
+                }
+            }
+
+            // ⭐ AUTO-CALCULATE working_hour if not provided
+            if (entity.WorkingHour == 0)
+            {
+                entity.WorkingHour = CalculateWorkingHours(
+                    entity.StartTime,
+                    entity.EndTime,
+                    entity.BreakStartTime,
+                    entity.BreakEndTime
+                );
+            }
+
+            // ⭐ AUTO-CALCULATE break_hour if not provided
+            if (entity.BreakHour == 0 && entity.BreakStartTime.HasValue && entity.BreakEndTime.HasValue)
+            {
+                entity.BreakHour = CalculateBreakHours(entity.BreakStartTime.Value, entity.BreakEndTime.Value);
+            }
+
+            entity.TenantId = tenantId;
+            entity.CreatedBy = createdBy;
+            entity.CreatedAt = DateTime.UtcNow;
+
+            return await _repository.AddAsync(entity);
+        }
+
+        public async Task<Shift> UpdateAsync(Guid tenantId, Guid id, Shift entity, Guid updatedBy)
+        {
+            var existing = await _repository.GetByIdAsync(tenantId, id);
+            if (existing == null) throw new KeyNotFoundException("Shift not found");
+
+            var exists = await _repository.ExistsByCodeAsync(tenantId, entity.ShiftCode, id);
+            if (exists) throw new ArgumentException("ShiftCode already exists");
+
+            // Time validation
+            if (entity.BreakStartTime.HasValue && entity.BreakEndTime.HasValue)
+            {
+                if (!(entity.BreakStartTime.Value >= entity.StartTime && entity.BreakEndTime.Value <= entity.EndTime))
+                {
+                    throw new ArgumentException("Break times must be within work time range");
+                }
+            }
+
+            // ⭐ AUTO-CALCULATE working_hour if not provided or if times changed
+            if (entity.WorkingHour == 0 || 
+                entity.StartTime != existing.StartTime || 
+                entity.EndTime != existing.EndTime ||
+                entity.BreakStartTime != existing.BreakStartTime ||
+                entity.BreakEndTime != existing.BreakEndTime)
+            {
+                entity.WorkingHour = CalculateWorkingHours(
+                    entity.StartTime,
+                    entity.EndTime,
+                    entity.BreakStartTime,
+                    entity.BreakEndTime
+                );
+            }
+
+            // ⭐ AUTO-CALCULATE break_hour
+            if (entity.BreakStartTime.HasValue && entity.BreakEndTime.HasValue)
+            {
+                entity.BreakHour = CalculateBreakHours(entity.BreakStartTime.Value, entity.BreakEndTime.Value);
+            }
+            else
+            {
+                entity.BreakHour = 0;
+            }
+
+            existing.ShiftCode = entity.ShiftCode;
+            existing.ShiftName = entity.ShiftName;
+            existing.StartTime = entity.StartTime;
+            existing.EndTime = entity.EndTime;
+            existing.BreakStartTime = entity.BreakStartTime;
+            existing.BreakEndTime = entity.BreakEndTime;
+            existing.WorkingHour = entity.WorkingHour;
+            existing.BreakHour = entity.BreakHour;
+            existing.Description = entity.Description;
+            existing.Status = entity.Status;
+            existing.UpdatedBy = updatedBy;
+            existing.UpdatedAt = DateTime.UtcNow;
+
+            return await _repository.UpdateAsync(existing);
+        }
+
+        public async Task<int> DeleteAsync(Guid tenantId, IEnumerable<Guid> ids, Guid deletedBy)
+        {
+            return await _repository.DeleteAsync(tenantId, ids, deletedBy);
+        }
+
+        public async Task<int> UpdateStatusAsync(Guid tenantId, IEnumerable<Guid> ids, int status, Guid updatedBy)
+        {
+            // basic validation
+            if (ids == null || !ids.Any()) throw new ArgumentException("No ids provided");
+            if (status != 0 && status != 1) throw new ArgumentException("Invalid status value");
+
+            return await _repository.UpdateStatusAsync(tenantId, ids, status, updatedBy);
+        }
+
+        #region Helper Methods
+
+        /// <summary>
+        /// Calculate working hours from start/end time minus break time
+        /// </summary>
+        private decimal CalculateWorkingHours(TimeSpan startTime, TimeSpan endTime, TimeSpan? breakStartTime, TimeSpan? breakEndTime)
+        {
+            // Calculate total shift duration
+            double totalHours;
+            
+            if (endTime < startTime)
+            {
+                // Overnight shift (e.g., 22:00 - 06:00)
+                // Calculate as: (24h - start) + end
+                totalHours = (24 - startTime.TotalHours) + endTime.TotalHours;
+            }
+            else
+            {
+                // Regular shift within same day
+                totalHours = (endTime - startTime).TotalHours;
+            }
+
+            // Subtract break time if exists
+            if (breakStartTime.HasValue && breakEndTime.HasValue)
+            {
+                var breakHours = (breakEndTime.Value - breakStartTime.Value).TotalHours;
+                totalHours -= breakHours;
+            }
+
+            // Round to 2 decimal places
+            return Math.Round((decimal)totalHours, 2);
+        }
+
+        /// <summary>
+        /// Calculate break hours from break start/end time
+        /// </summary>
+        private decimal CalculateBreakHours(TimeSpan breakStartTime, TimeSpan breakEndTime)
+        {
+            var breakHours = (breakEndTime - breakStartTime).TotalHours;
+            return Math.Round((decimal)breakHours, 2);
+        }
+
+        #endregion
+    }
+}

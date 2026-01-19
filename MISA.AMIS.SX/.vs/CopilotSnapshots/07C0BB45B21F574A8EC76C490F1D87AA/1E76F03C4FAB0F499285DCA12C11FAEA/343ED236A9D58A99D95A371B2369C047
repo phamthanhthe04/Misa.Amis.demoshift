@@ -1,0 +1,554 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using Dapper;
+using MISA.AMIS.SX.Core.Common;
+using MISA.AMIS.SX.Core.DTOs;
+using MISA.AMIS.SX.Core.Enums;
+using Microsoft.Extensions.Logging;
+
+namespace MISA.AMIS.SX.Infrastructure.Repositories
+{
+    /// <summary>
+    /// Generic base repository providing helpers for building SQL where/order clauses
+    /// based on ColumnAttribute and executing paged queries.
+    /// </summary>
+    public abstract class BaseRepository
+    {
+        protected readonly Func<IDbConnection> _connectionFactory;
+        protected readonly ILogger? _logger;
+
+        protected BaseRepository(Func<IDbConnection> connectionFactory, ILogger? logger = null)
+        {
+            _connectionFactory = connectionFactory;
+            _logger = logger;
+        }
+
+        protected IDbConnection CreateConnection() => _connectionFactory();
+
+        protected async Task<IDbTransaction> BeginTransactionAsync()
+        {
+            var conn = CreateConnection();
+            if (conn.State != ConnectionState.Open) conn.Open();
+            return await Task.FromResult(conn.BeginTransaction());
+        }
+
+        protected static string GetColumnNameFromProperty(Type entityType, string propName)
+        {
+            var prop = entityType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .FirstOrDefault(p => string.Equals(p.Name, propName, StringComparison.OrdinalIgnoreCase));
+            if (prop != null)
+            {
+                var attr = prop.GetCustomAttribute<ColumnAttribute>();
+                if (attr != null) return attr.Name;
+                // fallback to snake_case of property name
+                return ToSnakeCase(prop.Name);
+            }
+
+            // If not found by property, assume caller passed a column name already
+            return propName;
+        }
+
+        protected static IEnumerable<string> GetSearchableColumns(Type entityType)
+        {
+            return entityType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Select(p => new { Prop = p, Attr = p.GetCustomAttribute<ColumnAttribute>() })
+                .Where(x => x.Attr != null && x.Attr.Searchable)
+                .Select(x => x.Attr!.Name);
+        }
+
+        protected static IEnumerable<string> GetSortableColumns(Type entityType)
+        {
+            return entityType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Select(p => new { Prop = p, Attr = p.GetCustomAttribute<ColumnAttribute>() })
+                .Where(x => x.Attr != null && x.Attr.Sortable)
+                .Select(x => x.Attr!.Name);
+        }
+
+        private static string NormalizeParamName(string key)
+        {
+            // keep letters, numbers and underscore
+            var sb = new StringBuilder();
+            foreach (var c in key)
+            {
+                if (char.IsLetterOrDigit(c) || c == '_') sb.Append(c);
+                else sb.Append('_');
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Build WHERE clause supporting simple operators via suffixes: __in, __gte, __lte, __eq
+        /// string defaults to contains, non-string to equality.
+        /// </summary>
+        protected (string whereSql, DynamicParameters parameters) BuildWhereFromFilters<T>(IDictionary<string, object?>? filters, string? q = null, IEnumerable<string>? initialClauses = null)
+        {
+            var entityType = typeof(T);
+            var whereClauses = new List<string>();
+            var parameters = new DynamicParameters();
+
+            if (initialClauses != null)
+            {
+                whereClauses.AddRange(initialClauses);
+            }
+
+            // Global text search using searchable columns
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                var searchCols = GetSearchableColumns(entityType).ToList();
+                if (searchCols.Any())
+                {
+                    var parts = searchCols.Select(c => EscapeIdentifier(c) + " LIKE CONCAT('%', @q, '%')");
+                    whereClauses.Add("(" + string.Join(" OR ", parts) + ")");
+                    parameters.Add("q", q);
+                }
+            }
+
+            if (filters != null)
+            {
+                foreach (var kv in filters)
+                {
+                    var rawKey = kv.Key;
+                    var value = kv.Value;
+
+                    // detect operator suffix
+                    var op = "eq";
+                    var key = rawKey;
+                    if (rawKey.EndsWith("__in", StringComparison.OrdinalIgnoreCase)) { op = "in"; key = rawKey.Substring(0, rawKey.Length - 4); }
+                    else if (rawKey.EndsWith("__gte", StringComparison.OrdinalIgnoreCase)) { op = "gte"; key = rawKey.Substring(0, rawKey.Length - 5); }
+                    else if (rawKey.EndsWith("__lte", StringComparison.OrdinalIgnoreCase)) { op = "lte"; key = rawKey.Substring(0, rawKey.Length - 5); }
+                    else if (rawKey.EndsWith("__eq", StringComparison.OrdinalIgnoreCase)) { op = "eq"; key = rawKey.Substring(0, rawKey.Length - 4); }
+
+                    // Map property name to column name if needed
+                    var column = GetColumnNameFromProperty(entityType, key);
+                    var paramName = "p_" + NormalizeParamName(key);
+
+                    switch (op)
+                    {
+                        case "in":
+                            // expect IEnumerable
+                            if (value is System.Collections.IEnumerable enumVal && !(value is string))
+                            {
+                                whereClauses.Add($"{EscapeIdentifier(column)} IN @{paramName}");
+                                parameters.Add(paramName, value);
+                            }
+                            else
+                            {
+                                // fallback to equality
+                                whereClauses.Add($"{EscapeIdentifier(column)} = @{paramName}");
+                                parameters.Add(paramName, value);
+                            }
+                            break;
+                        case "gte":
+                            whereClauses.Add($"{EscapeIdentifier(column)} >= @{paramName}");
+                            parameters.Add(paramName, value);
+                            break;
+                        case "lte":
+                            whereClauses.Add($"{EscapeIdentifier(column)} <= @{paramName}");
+                            parameters.Add(paramName, value);
+                            break;
+                        case "eq":
+                        default:
+                            if (value == null)
+                            {
+                                whereClauses.Add($"{EscapeIdentifier(column)} IS NULL");
+                            }
+                            else if (value is string s)
+                            {
+                                // treat string filters as contains
+                                whereClauses.Add($"{EscapeIdentifier(column)} LIKE CONCAT('%', @{paramName}, '%')");
+                                parameters.Add(paramName, s);
+                            }
+                            else
+                            {
+                                whereClauses.Add($"{EscapeIdentifier(column)} = @{paramName}");
+                                parameters.Add(paramName, value);
+                            }
+                            break;
+                    }
+                }
+            }
+
+            var where = whereClauses.Any() ? string.Join(" AND ", whereClauses) : "1";
+            return (where, parameters);
+        }
+
+        protected string BuildOrderBy<T>(string? sortBy, string? sortDir, string defaultOrderBy = "created_at DESC")
+        {
+            var entityType = typeof(T);
+            
+            // Support "none" or empty to explicitly disable default sorting
+            if (string.Equals(sortBy, "none", StringComparison.OrdinalIgnoreCase))
+            {
+                return "";
+            }
+            
+            if (string.IsNullOrWhiteSpace(sortBy)) 
+            {
+                return defaultOrderBy;
+            }
+
+            // Map sortBy which may be prop name or column name
+            var column = GetColumnNameFromProperty(entityType, sortBy);
+            var sortable = GetSortableColumns(entityType).Any(c => string.Equals(c, column, StringComparison.OrdinalIgnoreCase));
+            if (!sortable) return defaultOrderBy;
+
+            var dir = string.Equals(sortDir, "asc", StringComparison.OrdinalIgnoreCase) ? "ASC" : "DESC";
+            return $"{EscapeIdentifier(column)} {dir}";
+        }
+
+        protected string BuildSelectClauseFrom<TDto>(Type entityType)
+        {
+            var props = typeof(TDto).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            var parts = new List<string>();
+            foreach (var p in props)
+            {
+                var column = GetColumnNameFromProperty(entityType, p.Name);
+                parts.Add($"{EscapeIdentifier(column)} as {p.Name}");
+            }
+            return string.Join(", ", parts);
+        }
+
+        protected async Task<PagedResult<TDto>> QueryPagedAsync<TDto>(string selectClause, string tableName, string whereClause, DynamicParameters parameters, string orderBy, int pageIndex, int pageSize, CancellationToken cancellationToken = default)
+        {
+            using var db = _connectionFactory();
+
+            // Count query (portable)
+            var countSql = $"SELECT COUNT(1) FROM {EscapeIdentifier(tableName)} WHERE {whereClause};";
+            _logger?.LogDebug("Count SQL: {sql}", countSql);
+
+            var total = await db.ExecuteScalarAsync<int>(countSql, parameters);
+
+            // List query - handle empty orderBy (no sorting)
+            var orderByClause = string.IsNullOrWhiteSpace(orderBy) ? "" : $" ORDER BY {orderBy}";
+            var sql = $@"SELECT {selectClause} FROM {EscapeIdentifier(tableName)} WHERE {whereClause}{orderByClause} LIMIT @PageSize OFFSET @Offset;";
+            parameters.Add("PageSize", pageSize);
+            parameters.Add("Offset", (pageIndex - 1) * pageSize);
+
+            _logger?.LogDebug("List SQL: {sql}", sql);
+
+            var items = (await db.QueryAsync<TDto>(sql, parameters)).ToList();
+
+            return new PagedResult<TDto>
+            {
+                Items = items,
+                TotalCount = total,
+                PageIndex = pageIndex,
+                PageSize = pageSize
+            };
+        }
+
+        protected static string EscapeIdentifier(string identifier)
+        {
+            if (string.IsNullOrWhiteSpace(identifier)) return identifier;
+            // if already contains dot (schema.table) escape each part
+            var parts = identifier.Split('.');
+            for (int i = 0; i < parts.Length; i++)
+            {
+                var p = parts[i].Trim();
+                if (!p.StartsWith("`") && !p.EndsWith("`"))
+                {
+                    // remove backticks inside
+                    p = p.Replace("`", "");
+                    parts[i] = "`" + p + "`";
+                }
+            }
+            return string.Join('.', parts);
+        }
+
+        private static string ToSnakeCase(string str)
+        {
+            if (string.IsNullOrEmpty(str)) return str;
+            var sb = new StringBuilder();
+            for (int i = 0; i < str.Length; i++)
+            {
+                var c = str[i];
+                if (char.IsUpper(c))
+                {
+                    if (i > 0) sb.Append('_');
+                    sb.Append(char.ToLowerInvariant(c));
+                }
+                else
+                {
+                    sb.Append(c);
+                }
+            }
+            return sb.ToString();
+        }
+
+        #region Internal Helpers
+
+        protected async Task<Guid> InsertAsync<T>(T entity, string tableName, CancellationToken cancellationToken = default)
+        {
+            using var db = _connectionFactory();
+
+            var props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            var columns = new List<string>();
+            var values = new List<string>();
+            var parameters = new DynamicParameters();
+
+            PropertyInfo? idProp = null;
+            object? idValue = null;
+            foreach (var p in props)
+            {
+                // Ignore any navigation properties (complex objects)
+                if (p.PropertyType.IsClass && p.PropertyType != typeof(string))
+                    continue;
+
+                var column = GetColumnNameFromProperty(typeof(T), p.Name);
+                columns.Add(EscapeIdentifier(column));
+                var paramName = "@" + NormalizeParamName(p.Name);
+                values.Add(paramName);
+                var val = p.GetValue(entity);
+                parameters.Add(paramName, val);
+
+                if (string.Equals(p.Name, "Id", StringComparison.OrdinalIgnoreCase))
+                {
+                    idProp = p;
+                    idValue = val;
+                }
+            }
+
+            var sql = $"INSERT INTO {EscapeIdentifier(tableName)} ({string.Join(", ", columns)}) VALUES ({string.Join(", ", values)});";
+            _logger?.LogDebug("Insert SQL: {sql}", sql);
+
+            await db.ExecuteAsync(sql, parameters);
+
+            // If entity has an Id property and it is a non-empty Guid, return it
+            if (idProp != null && idValue is Guid guid && guid != Guid.Empty)
+            {
+                return guid;
+            }
+
+            // Unable to determine a Guid id generated by DB; return Guid.Empty
+            return Guid.Empty;
+        }
+
+        protected async Task<int> UpdateAsync<T>(T entity, string tableName, string whereClause, DynamicParameters whereParameters, CancellationToken cancellationToken = default)
+        {
+            using var db = _connectionFactory();
+
+            var props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            var sets = new List<string>();
+            var parameters = new DynamicParameters();
+
+            foreach (var p in props)
+            {
+                // Ignore any navigation properties (complex objects)
+                if (p.PropertyType.IsClass && p.PropertyType != typeof(string))
+                    continue;
+
+                var column = GetColumnNameFromProperty(typeof(T), p.Name);
+                sets.Add($"{EscapeIdentifier(column)} = @{NormalizeParamName(p.Name)}");
+                parameters.Add($"@{NormalizeParamName(p.Name)}", p.GetValue(entity));
+            }
+
+            var sql = $"UPDATE {EscapeIdentifier(tableName)} SET {string.Join(", ", sets)} WHERE {whereClause};";
+            _logger?.LogDebug("Update SQL: {sql}", sql);
+
+            // merge where parameters into parameters
+            parameters.AddDynamicParams(whereParameters);
+
+            var affectedRows = await db.ExecuteAsync(sql, parameters);
+
+            return affectedRows;
+        }
+
+        protected async Task<int> SoftDeleteAsync(string tableName, string whereClause, DynamicParameters whereParameters, CancellationToken cancellationToken = default)
+        {
+            using var db = _connectionFactory();
+
+            var sql = $"UPDATE {EscapeIdentifier(tableName)} SET is_deleted = 1 WHERE {whereClause};";
+            _logger?.LogDebug("SoftDelete SQL: {sql}", sql);
+
+            var affectedRows = await db.ExecuteAsync(sql, whereParameters);
+
+            return affectedRows;
+        }
+
+        protected async Task<bool> ExistsAsync(string tableName, string whereClause, DynamicParameters parameters, CancellationToken cancellationToken = default)
+        {
+            using var db = _connectionFactory();
+
+            var sql = $"SELECT COUNT(1) FROM {EscapeIdentifier(tableName)} WHERE {whereClause};";
+            _logger?.LogDebug("Exists SQL: {sql}", sql);
+
+            var count = await db.ExecuteScalarAsync<int>(sql, parameters);
+
+            return count > 0;
+        }
+
+        /// <summary>
+        /// Build WHERE clause with advanced filter support
+        /// </summary>
+        protected (string whereSql, DynamicParameters parameters) BuildAdvancedWhere<T>(
+            IEnumerable<FilterCriteria>? filters, 
+            IEnumerable<string>? initialClauses = null)
+        {
+            var entityType = typeof(T);
+            var whereClauses = new List<string>();
+            var parameters = new DynamicParameters();
+
+            if (initialClauses != null)
+            {
+                whereClauses.AddRange(initialClauses);
+            }
+
+            if (filters == null || !filters.Any())
+            {
+                var where = whereClauses.Any() ? string.Join(" AND ", whereClauses) : "1";
+                return (where, parameters);
+            }
+
+            var filterIndex = 0;
+            foreach (var filter in filters)
+            {
+                if (string.IsNullOrWhiteSpace(filter.Field)) continue;
+
+                // Map property name to column name
+                var column = GetColumnNameFromProperty(entityType, filter.Field);
+                var paramName = $"filter_{filterIndex}";
+
+                var clause = BuildFilterClause(column, filter.Operator, filter.Value, paramName, parameters);
+                
+                if (!string.IsNullOrEmpty(clause))
+                {
+                    whereClauses.Add(clause);
+                }
+
+                filterIndex++;
+            }
+
+            var finalWhere = whereClauses.Any() ? string.Join(" AND ", whereClauses) : "1";
+            return (finalWhere, parameters);
+        }
+
+        /// <summary>
+        /// Build filter clause based on operator
+        /// </summary>
+        private string BuildFilterClause(
+            string column, 
+            FilterOperator filterOperator, 
+            object? value, 
+            string paramName, 
+            DynamicParameters parameters)
+        {
+            var escapedColumn = EscapeIdentifier(column);
+
+            switch (filterOperator)
+            {
+                case FilterOperator.Contains:
+                    if (value is string s)
+                    {
+                        parameters.Add(paramName, s);
+                        return $"{escapedColumn} LIKE CONCAT('%', @{paramName}, '%')";
+                    }
+                    break;
+
+                case FilterOperator.NotContains:
+                    if (value is string ns)
+                    {
+                        parameters.Add(paramName, ns);
+                        return $"{escapedColumn} NOT LIKE CONCAT('%', @{paramName}, '%')";
+                    }
+                    break;
+
+                case FilterOperator.StartsWith:
+                    if (value is string sw)
+                    {
+                        parameters.Add(paramName, sw);
+                        return $"{escapedColumn} LIKE CONCAT(@{paramName}, '%')";
+                    }
+                    break;
+
+                case FilterOperator.EndsWith:
+                    if (value is string ew)
+                    {
+                        parameters.Add(paramName, ew);
+                        return $"{escapedColumn} LIKE CONCAT('%', @{paramName})";
+                    }
+                    break;
+
+                case FilterOperator.Equals:
+                    if (value != null)
+                    {
+                        parameters.Add(paramName, value);
+                        return $"{escapedColumn} = @{paramName}";
+                    }
+                    break;
+
+                case FilterOperator.NotEquals:
+                    if (value != null)
+                    {
+                        parameters.Add(paramName, value);
+                        return $"{escapedColumn} <> @{paramName}";
+                    }
+                    break;
+
+                case FilterOperator.GreaterThan:
+                    if (value != null)
+                    {
+                        parameters.Add(paramName, value);
+                        return $"{escapedColumn} > @{paramName}";
+                    }
+                    break;
+
+                case FilterOperator.GreaterThanOrEqual:
+                    if (value != null)
+                    {
+                        parameters.Add(paramName, value);
+                        return $"{escapedColumn} >= @{paramName}";
+                    }
+                    break;
+
+                case FilterOperator.LessThan:
+                    if (value != null)
+                    {
+                        parameters.Add(paramName, value);
+                        return $"{escapedColumn} < @{paramName}";
+                    }
+                    break;
+
+                case FilterOperator.LessThanOrEqual:
+                    if (value != null)
+                    {
+                        parameters.Add(paramName, value);
+                        return $"{escapedColumn} <= @{paramName}";
+                    }
+                    break;
+
+                case FilterOperator.In:
+                    if (value is System.Collections.IEnumerable enumerable && !(value is string))
+                    {
+                        parameters.Add(paramName, value);
+                        return $"{escapedColumn} IN @{paramName}";
+                    }
+                    break;
+
+                case FilterOperator.NotIn:
+                    if (value is System.Collections.IEnumerable notInEnum && !(value is string))
+                    {
+                        parameters.Add(paramName, value);
+                        return $"{escapedColumn} NOT IN @{paramName}";
+                    }
+                    break;
+
+                case FilterOperator.IsNull:
+                    return $"{escapedColumn} IS NULL";
+
+                case FilterOperator.IsNotNull:
+                    return $"{escapedColumn} IS NOT NULL";
+            }
+
+            return string.Empty;
+        }
+
+        #endregion
+    }
+}

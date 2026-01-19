@@ -1,0 +1,39 @@
+﻿using System;
+using MISA.AMIS.SX.Core.Common;
+
+namespace MISA.AMIS.SX.Core.Entities
+{
+    /// <summary>
+    /// N?i dung h?m
+    /// </summary>
+    /// Ch?c n?ng: Entity bi?u di?n ca làm vi?c
+    /// Created by : PTThe (06/06/2024)
+    public class Shift : BaseEntity
+    {
+        // Column name mapping for repository and for filtering/sorting
+        [Column("tenant_id")] public Guid TenantId { get; set; }
+        [Column("shift_code", Searchable = true, Sortable = true)] public string ShiftCode { get; set; } = string.Empty;
+        [Column("shift_name", Searchable = true, Sortable = true)] public string ShiftName { get; set; } = string.Empty;
+
+        // Times represented as TimeSpan
+        [Column("start_time")] public TimeSpan StartTime { get; set; }
+        [Column("end_time")] public TimeSpan EndTime { get; set; }
+        [Column("break_start_time")] public TimeSpan? BreakStartTime { get; set; }
+        [Column("break_end_time")] public TimeSpan? BreakEndTime { get; set; }
+
+        [Column("description", Searchable = true)] public string? Description { get; set; }
+
+        // 1: Active, 0: Inactive
+        [Column("status", Sortable = true)] public int Status { get; set; } = 1;
+
+        // Soft delete
+        [Column("is_deleted")] public bool IsDeleted { get; set; } = false;
+
+        [Column("created_by", Sortable = true)] public Guid CreatedBy { get; set; }
+        [Column("updated_by", Sortable = true)] public Guid? UpdatedBy { get; set; }
+
+        // Validation constraints
+        public const int ShiftCodeMaxLength = 20;
+        public const int ShiftNameMaxLength = 50;
+    }
+}

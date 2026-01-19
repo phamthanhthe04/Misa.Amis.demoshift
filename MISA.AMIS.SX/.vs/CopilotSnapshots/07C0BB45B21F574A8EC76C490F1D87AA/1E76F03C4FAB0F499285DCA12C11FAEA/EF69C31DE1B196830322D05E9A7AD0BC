@@ -1,0 +1,252 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+using Dapper;
+using Microsoft.Extensions.Logging;
+using MISA.AMIS.SX.Core.DTOs;
+using MISA.AMIS.SX.Core.Entities;
+using MISA.AMIS.SX.Core.Interfaces;
+
+namespace MISA.AMIS.SX.Infrastructure.Repositories
+{
+    /// <summary>
+    /// Repository Dapper cho Shift
+    /// </summary>
+    public class ShiftRepository : BaseRepository, IShiftRepository
+    {
+        public ShiftRepository(Func<IDbConnection> connectionFactory) : base(connectionFactory)
+        {
+        }
+
+        public async Task<PagedResult<ShiftDto>> GetAllAsync(Guid tenantId, int pageIndex, int pageSize, string? q = null, int? status = null, string? sortBy = null, string? sortDir = null)
+        {
+            using var db = _connectionFactory();
+
+            // Build filters for WHERE clause
+            var filters = new Dictionary<string, object?>
+            {
+                { "TenantId", tenantId },
+                { "IsDeleted", 0 }
+            };
+
+            if (status.HasValue)
+                filters["Status"] = status.Value;
+
+            var (where, parameters) = BuildWhereFromFilters<Shift>(filters, q);
+            
+            // Prefix table alias to columns in WHERE clause
+            var whereClause = where
+                .Replace("`tenant_id`", "s.`tenant_id`")
+                .Replace("`is_deleted`", "s.`is_deleted`")
+                .Replace("`status`", "s.`status`")
+                .Replace("`shift_code`", "s.`shift_code`")
+                .Replace("`shift_name`", "s.`shift_name`")
+                .Replace("`description`", "s.`description`");
+
+            // Build ORDER BY with table alias
+            var orderBy = BuildOrderBy<Shift>(sortBy, sortDir, "s.created_at DESC")
+                .Replace("`created_at`", "s.`created_at`")
+                .Replace("`shift_code`", "s.`shift_code`")
+                .Replace("`shift_name`", "s.`shift_name`")
+                .Replace("`status`", "s.`status`")
+                .Replace("`created_by`", "s.`created_by`")
+                .Replace("`updated_by`", "s.`updated_by`");
+
+            // Count query with JOIN
+            var countSql = $@"
+SELECT COUNT(1)
+FROM `shift` s
+LEFT JOIN `app_user` creator ON s.`created_by` = creator.`id`
+LEFT JOIN `app_user` updater ON s.`updated_by` = updater.`id`
+WHERE {whereClause};";
+
+            _logger?.LogDebug("Count SQL: {sql}", countSql);
+            var total = await db.ExecuteScalarAsync<int>(countSql, parameters);
+
+            // List query with JOIN to get user full names
+            var sql = $@"
+SELECT 
+    s.`id` as Id,
+    s.`tenant_id` as TenantId,
+    s.`shift_code` as ShiftCode,
+    s.`shift_name` as ShiftName,
+    s.`start_time` as StartTime,
+    s.`end_time` as EndTime,
+    s.`break_start_time` as BreakStartTime,
+    s.`break_end_time` as BreakEndTime,
+    s.`working_hour` as WorkingHour,
+    s.`break_hour` as BreakHour,
+    s.`description` as Description,
+    s.`status` as Status,
+    s.`is_deleted` as IsDeleted,
+    s.`created_by` as CreatedBy,
+    s.`created_at` as CreatedAt,
+    s.`updated_by` as UpdatedBy,
+    s.`updated_at` as UpdatedAt,
+    creator.`full_name` as CreatedByName,
+    updater.`full_name` as UpdatedByName
+FROM `shift` s
+LEFT JOIN `app_user` creator ON s.`created_by` = creator.`id`
+LEFT JOIN `app_user` updater ON s.`updated_by` = updater.`id`
+WHERE {whereClause}
+ORDER BY {orderBy}
+LIMIT @PageSize OFFSET @Offset;";
+
+            parameters.Add("PageSize", pageSize);
+            parameters.Add("Offset", (pageIndex - 1) * pageSize);
+
+            _logger?.LogDebug("List SQL: {sql}", sql);
+
+            var items = (await db.QueryAsync<ShiftDto>(sql, parameters)).ToList();
+
+            return new PagedResult<ShiftDto>
+            {
+                Items = items,
+                TotalCount = total,
+                PageIndex = pageIndex,
+                PageSize = pageSize
+            };
+        }
+
+        public async Task<Shift?> GetByIdAsync(Guid tenantId, Guid id)
+        {
+            using var db = _connectionFactory();
+            var sql = @"SELECT * FROM shift WHERE tenant_id = @TenantId AND id = @Id AND is_deleted = 0";
+            return await db.QueryFirstOrDefaultAsync<Shift>(sql, new { TenantId = tenantId, Id = id });
+        }
+
+        public async Task<Shift> AddAsync(Shift entity)
+        {
+            // Use BaseRepository generic InsertAsync
+            await InsertAsync(entity, "shift");
+            return entity;
+        }
+
+        public async Task<Shift> UpdateAsync(Shift entity)
+        {
+            // Build WHERE clause for update
+            var where = "tenant_id = @TenantId AND id = @Id AND is_deleted = 0";
+            var whereParams = new DynamicParameters();
+            whereParams.Add("TenantId", entity.TenantId);
+            whereParams.Add("Id", entity.Id);
+
+            // Use BaseRepository generic UpdateAsync
+            var affected = await UpdateAsync(entity, "shift", where, whereParams);
+            if (affected <= 0)
+            {
+                throw new InvalidOperationException("Update failed: no rows affected.");
+            }
+
+            return entity;
+        }
+
+        public async Task<int> DeleteAsync(Guid tenantId, IEnumerable<Guid> ids, Guid deletedBy)
+        {
+            using var db = _connectionFactory();
+            var sql = @"UPDATE shift SET is_deleted = 1, updated_by = @DeletedBy, updated_at = NOW() WHERE tenant_id = @TenantId AND id IN @Ids;";
+            var res = await db.ExecuteAsync(sql, new { TenantId = tenantId, Ids = ids.ToArray(), DeletedBy = deletedBy });
+            return res;
+        }
+
+        public async Task<bool> ExistsByCodeAsync(Guid tenantId, string shiftCode, Guid? excludeId = null)
+        {
+            using var db = _connectionFactory();
+            var sql = @"SELECT COUNT(1) FROM shift WHERE tenant_id = @TenantId AND shift_code = @ShiftCode AND is_deleted = 0" + (excludeId.HasValue ? " AND id <> @ExcludeId" : "");
+            var count = await db.ExecuteScalarAsync<int>(sql, new { TenantId = tenantId, ShiftCode = shiftCode, ExcludeId = excludeId });
+            return count > 0;
+        }
+
+        public async Task<int> UpdateStatusAsync(Guid tenantId, IEnumerable<Guid> ids, int status, Guid updatedBy)
+        {
+            using var db = _connectionFactory();
+            var sql = @"UPDATE shift SET status = @Status, updated_by = @UpdatedBy, updated_at = NOW() WHERE tenant_id = @TenantId AND id IN @Ids AND is_deleted = 0;";
+            var res = await db.ExecuteAsync(sql, new { TenantId = tenantId, Ids = ids.ToArray(), Status = status, UpdatedBy = updatedBy });
+            return res;
+        }
+
+        public async Task<PagedResult<ShiftDto>> GetAllAdvancedAsync(Guid tenantId, AdvancedFilterRequest request)
+        {
+            using var db = _connectionFactory();
+
+            // Build initial clauses (tenant + is_deleted)
+            var initialClauses = new List<string>
+            {
+                "s.`tenant_id` = @TenantId",
+                "s.`is_deleted` = 0"
+            };
+
+            // Build advanced WHERE clause
+            var (where, parameters) = BuildAdvancedWhere<Shift>(request.Filters, initialClauses);
+            parameters.Add("TenantId", tenantId);
+
+            // Build ORDER BY
+            var orderBy = BuildOrderBy<Shift>(request.SortBy, request.SortDir, "s.created_at DESC");
+            orderBy = orderBy
+                .Replace("`created_at`", "s.`created_at`")
+                .Replace("`shift_code`", "s.`shift_code`")
+                .Replace("`shift_name`", "s.`shift_name`")
+                .Replace("`start_time`", "s.`start_time`")
+                .Replace("`end_time`", "s.`end_time`")
+                .Replace("`working_hour`", "s.`working_hour`")
+                .Replace("`break_hour`", "s.`break_hour`")
+                .Replace("`status`", "s.`status`")
+                .Replace("`created_by`", "s.`created_by`")
+                .Replace("`updated_by`", "s.`updated_by`");
+
+            // Count query
+            var countSql = $@"
+SELECT COUNT(1)
+FROM `shift` s
+WHERE {where};";
+
+            _logger?.LogDebug("Advanced Count SQL: {sql}", countSql);
+            var total = await db.ExecuteScalarAsync<int>(countSql, parameters);
+
+            // List query with JOIN
+            var sql = $@"
+SELECT 
+    s.`id` as Id,
+    s.`tenant_id` as TenantId,
+    s.`shift_code` as ShiftCode,
+    s.`shift_name` as ShiftName,
+    s.`start_time` as StartTime,
+    s.`end_time` as EndTime,
+    s.`break_start_time` as BreakStartTime,
+    s.`break_end_time` as BreakEndTime,
+    s.`working_hour` as WorkingHour,
+    s.`break_hour` as BreakHour,
+    s.`description` as Description,
+    s.`status` as Status,
+    s.`is_deleted` as IsDeleted,
+    s.`created_by` as CreatedBy,
+    s.`created_at` as CreatedAt,
+    s.`updated_by` as UpdatedBy,
+    s.`updated_at` as UpdatedAt,
+    creator.`full_name` as CreatedByName,
+    updater.`full_name` as UpdatedByName
+FROM `shift` s
+LEFT JOIN `app_user` creator ON s.`created_by` = creator.`id`
+LEFT JOIN `app_user` updater ON s.`updated_by` = updater.`id`
+WHERE {where}
+ORDER BY {orderBy}
+LIMIT @PageSize OFFSET @Offset;";
+
+            parameters.Add("PageSize", request.PageSize);
+            parameters.Add("Offset", (request.PageIndex - 1) * request.PageSize);
+
+            _logger?.LogDebug("Advanced List SQL: {sql}", sql);
+
+            var items = (await db.QueryAsync<ShiftDto>(sql, parameters)).ToList();
+
+            return new PagedResult<ShiftDto>
+            {
+                Items = items,
+                TotalCount = total,
+                PageIndex = request.PageIndex,
+                PageSize = request.PageSize
+            };
+        }
+    }
+}

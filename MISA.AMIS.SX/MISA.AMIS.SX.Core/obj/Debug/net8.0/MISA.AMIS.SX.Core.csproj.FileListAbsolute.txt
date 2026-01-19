@@ -1,0 +1,12 @@
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\obj\Debug\net8.0\MISA.AMIS.SX.Core.csproj.AssemblyReference.cache
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\bin\Debug\net8.0\MISA.AMIS.SX.Core.deps.json
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\bin\Debug\net8.0\MISA.AMIS.SX.Core.dll
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\bin\Debug\net8.0\MISA.AMIS.SX.Core.pdb
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\obj\Debug\net8.0\MISA.AMIS.SX.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\obj\Debug\net8.0\MISA.AMIS.SX.Core.AssemblyInfoInputs.cache
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\obj\Debug\net8.0\MISA.AMIS.SX.Core.AssemblyInfo.cs
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\obj\Debug\net8.0\MISA.AMIS.SX.Core.csproj.CoreCompileInputs.cache
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\obj\Debug\net8.0\MISA.AMIS.SX.Core.dll
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\obj\Debug\net8.0\refint\MISA.AMIS.SX.Core.dll
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\obj\Debug\net8.0\MISA.AMIS.SX.Core.pdb
+D:\dotnet\MISA.AMIS.SX\MISA.AMIS.SX.Core\obj\Debug\net8.0\ref\MISA.AMIS.SX.Core.dll

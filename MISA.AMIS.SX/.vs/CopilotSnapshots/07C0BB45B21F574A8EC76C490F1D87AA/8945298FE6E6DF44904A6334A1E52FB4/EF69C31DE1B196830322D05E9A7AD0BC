@@ -1,0 +1,99 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+using Dapper;
+using MISA.AMIS.SX.Core.DTOs;
+using MISA.AMIS.SX.Core.Entities;
+using MISA.AMIS.SX.Core.Interfaces;
+
+namespace MISA.AMIS.SX.Infrastructure.Repositories
+{
+    /// <summary>
+    /// Repository Dapper cho Shift
+    /// </summary>
+    public class ShiftRepository : BaseRepository, IShiftRepository
+    {
+        public ShiftRepository(Func<IDbConnection> connectionFactory) : base(connectionFactory)
+        {
+        }
+
+        public async Task<PagedResult<ShiftDto>> GetAllAsync(Guid tenantId, int pageIndex, int pageSize, string? q = null, int? status = null, string? sortBy = null, string? sortDir = null)
+        {
+            // Build filters
+            var filters = new Dictionary<string, object?>
+            {
+                { "TenantId", tenantId },
+                { "IsDeleted", 0 }
+            };
+
+            if (status.HasValue)
+                filters["Status"] = status.Value;
+
+            var (where, parameters) = BuildWhereFromFilters<Shift>(filters, q);
+            var orderBy = BuildOrderBy<Shift>(sortBy, sortDir, "created_at DESC");
+
+            var selectClause = @"id, tenant_id as TenantId, shift_code as ShiftCode, shift_name as ShiftName, start_time as StartTime, end_time as EndTime,
+    break_start_time as BreakStartTime, break_end_time as BreakEndTime, description, status, is_deleted as IsDeleted,
+    created_by as CreatedBy, created_at as CreatedAt, updated_by as UpdatedBy, updated_at as UpdatedAt";
+
+            return await QueryPagedAsync<ShiftDto>(selectClause, "shift", where, parameters, orderBy, pageIndex, pageSize);
+        }
+
+        public async Task<Shift?> GetByIdAsync(Guid tenantId, Guid id)
+        {
+            using var db = _connectionFactory();
+            var sql = @"SELECT * FROM shift WHERE tenant_id = @TenantId AND id = @Id AND is_deleted = 0";
+            return await db.QueryFirstOrDefaultAsync<Shift>(sql, new { TenantId = tenantId, Id = id });
+        }
+
+        public async Task<Shift> AddAsync(Shift entity)
+        {
+            // Use BaseRepository generic InsertAsync to build/execute insert
+            await InsertAsync(entity, "shift");
+            return entity;
+        }
+
+        public async Task<Shift> UpdateAsync(Shift entity)
+        {
+            // Build where clause to ensure tenant and id match and not deleted
+            var where = "tenant_id = @TenantId AND id = @Id AND is_deleted = 0";
+            var whereParams = new DynamicParameters();
+            whereParams.Add("TenantId", entity.TenantId);
+            whereParams.Add("Id", entity.Id);
+
+            var affected = await UpdateAsync(entity, "shift", where, whereParams);
+            if (affected <= 0)
+            {
+                throw new InvalidOperationException("Update failed: no rows affected.");
+            }
+
+            return entity;
+        }
+
+        public async Task<int> DeleteAsync(Guid tenantId, IEnumerable<Guid> ids, Guid deletedBy)
+        {
+            using var db = _connectionFactory();
+            var sql = @"UPDATE shift SET is_deleted = 1, updated_by = @DeletedBy, updated_at = NOW() WHERE tenant_id = @TenantId AND id IN @Ids;";
+            var res = await db.ExecuteAsync(sql, new { TenantId = tenantId, Ids = ids.ToArray(), DeletedBy = deletedBy });
+            return res;
+        }
+
+        public async Task<bool> ExistsByCodeAsync(Guid tenantId, string shiftCode, Guid? excludeId = null)
+        {
+            using var db = _connectionFactory();
+            var sql = @"SELECT COUNT(1) FROM shift WHERE tenant_id = @TenantId AND shift_code = @ShiftCode AND is_deleted = 0" + (excludeId.HasValue ? " AND id <> @ExcludeId" : "");
+            var count = await db.ExecuteScalarAsync<int>(sql, new { TenantId = tenantId, ShiftCode = shiftCode, ExcludeId = excludeId });
+            return count > 0;
+        }
+
+        public async Task<int> UpdateStatusAsync(Guid tenantId, IEnumerable<Guid> ids, int status, Guid updatedBy)
+        {
+            using var db = _connectionFactory();
+            var sql = @"UPDATE shift SET status = @Status, updated_by = @UpdatedBy, updated_at = NOW() WHERE tenant_id = @TenantId AND id IN @Ids AND is_deleted = 0;";
+            var res = await db.ExecuteAsync(sql, new { TenantId = tenantId, Ids = ids.ToArray(), Status = status, UpdatedBy = updatedBy });
+            return res;
+        }
+    }
+}

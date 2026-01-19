@@ -1,0 +1,33 @@
+﻿using System;
+
+namespace MISA.AMIS.SX.Core.Entities
+{
+    /// <summary>
+    /// N?i dung hàm
+    /// </summary>
+    /// Ch?c n?ng: Entity bi?u di?n ca làm vi?c
+    /// Created by : PTThe (06/06/2024)
+    public class Shift : BaseEntity
+    {
+        public Guid TenantId { get; set; }
+        public string ShiftCode { get; set; } = string.Empty;
+        public string ShiftName { get; set; } = string.Empty;
+
+        // Times represented as TimeSpan
+        public TimeSpan StartTime { get; set; }
+        public TimeSpan EndTime { get; set; }
+        public TimeSpan? BreakStartTime { get; set; }
+        public TimeSpan? BreakEndTime { get; set; }
+
+        public string? Description { get; set; }
+
+        // 1: Active, 0: Inactive
+        public int Status { get; set; } = 1;
+
+        // Soft delete
+        public bool IsDeleted { get; set; } = false;
+
+        public Guid CreatedBy { get; set; }
+        public Guid? UpdatedBy { get; set; }
+    }
+}

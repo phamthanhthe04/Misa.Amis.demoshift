@@ -1,0 +1,134 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+using Dapper;
+using MISA.AMIS.SX.Core.DTOs;
+using MISA.AMIS.SX.Core.Entities;
+using MISA.AMIS.SX.Core.Interfaces;
+
+namespace MISA.AMIS.SX.Infrastructure.Repositories
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    /// Chức năng: Repository Dapper cho Shift
+    /// Created by : PTThe (06/06/2024)
+    public class ShiftRepository : IShiftRepository
+    {
+        private readonly Func<IDbConnection> _connectionFactory;
+
+        public ShiftRepository(Func<IDbConnection> connectionFactory)
+        {
+            _connectionFactory = connectionFactory;
+        }
+
+        public async Task<PagedResult<ShiftDto>> GetAllAsync(Guid tenantId, int pageIndex, int pageSize, string? q = null, int? status = null, string? sortBy = null, string? sortDir = null)
+        {
+            using var db = _connectionFactory();
+            var whereClauses = new List<string> { "tenant_id = @TenantId", "is_deleted = 0" };
+            var parameters = new DynamicParameters();
+            parameters.Add("TenantId", tenantId);
+
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                whereClauses.Add("(shift_code LIKE CONCAT('%', @q, '%') OR shift_name LIKE CONCAT('%', @q, '%'))");
+                parameters.Add("q", q);
+            }
+
+            if (status.HasValue)
+            {
+                whereClauses.Add("status = @Status");
+                parameters.Add("Status", status.Value);
+            }
+
+            var where = string.Join(" AND ", whereClauses);
+
+            // Sorting
+            var allowedSorts = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "created_at", "created_at" },
+                { "shift_name", "shift_name" },
+                { "shift_code", "shift_code" },
+                { "status", "status" }
+            };
+
+            var orderBy = "created_at DESC";
+            if (!string.IsNullOrWhiteSpace(sortBy) && allowedSorts.ContainsKey(sortBy))
+            {
+                var col = allowedSorts[sortBy];
+                var dir = string.Equals(sortDir, "asc", StringComparison.OrdinalIgnoreCase) ? "ASC" : "DESC";
+                orderBy = $"{col} {dir}";
+            }
+
+            var sql = $@"
+SELECT SQL_CALC_FOUND_ROWS
+    id, tenant_id as TenantId, shift_code as ShiftCode, shift_name as ShiftName, start_time as StartTime, end_time as EndTime,
+    break_start_time as BreakStartTime, break_end_time as BreakEndTime, description, status, is_deleted as IsDeleted,
+    created_by as CreatedBy, created_at as CreatedAt, updated_by as UpdatedBy, updated_at as UpdatedAt
+FROM shift
+WHERE {where}
+ORDER BY {orderBy}
+LIMIT @PageSize OFFSET @Offset;
+SELECT FOUND_ROWS();";
+
+            parameters.Add("PageSize", pageSize);
+            parameters.Add("Offset", (pageIndex - 1) * pageSize);
+
+            using var multi = await db.QueryMultipleAsync(sql, parameters);
+            var items = (await multi.ReadAsync<ShiftDto>()).ToList();
+            var total = (await multi.ReadFirstOrDefaultAsync<int>());
+
+            return new PagedResult<ShiftDto>
+            {
+                Items = items,
+                TotalCount = total,
+                PageIndex = pageIndex,
+                PageSize = pageSize
+            };
+        }
+
+        public async Task<Shift?> GetByIdAsync(Guid tenantId, Guid id)
+        {
+            using var db = _connectionFactory();
+            var sql = @"SELECT * FROM shift WHERE tenant_id = @TenantId AND id = @Id AND is_deleted = 0";
+            return await db.QueryFirstOrDefaultAsync<Shift>(sql, new { TenantId = tenantId, Id = id });
+        }
+
+        public async Task<Shift> AddAsync(Shift entity)
+        {
+            using var db = _connectionFactory();
+            var sql = @"INSERT INTO shift (id, tenant_id, shift_code, shift_name, start_time, end_time, break_start_time, break_end_time, description, status, is_deleted, created_by, created_at)
+VALUES (@Id, @TenantId, @ShiftCode, @ShiftName, @StartTime, @EndTime, @BreakStartTime, @BreakEndTime, @Description, @Status, @IsDeleted, @CreatedBy, @CreatedAt);";
+            await db.ExecuteAsync(sql, entity);
+            return entity;
+        }
+
+        public async Task<Shift> UpdateAsync(Shift entity)
+        {
+            using var db = _connectionFactory();
+            var sql = @"UPDATE shift SET shift_code = @ShiftCode, shift_name = @ShiftName, start_time = @StartTime, end_time = @EndTime,
+break_start_time = @BreakStartTime, break_end_time = @BreakEndTime, description = @Description, status = @Status, updated_by = @UpdatedBy, updated_at = @UpdatedAt
+WHERE tenant_id = @TenantId AND id = @Id AND is_deleted = 0;";
+            await db.ExecuteAsync(sql, entity);
+            return entity;
+        }
+
+        public async Task<int> DeleteAsync(Guid tenantId, IEnumerable<Guid> ids, Guid deletedBy)
+        {
+            using var db = _connectionFactory();
+            var sql = @"UPDATE shift SET is_deleted = 1, updated_by = @DeletedBy, updated_at = NOW() WHERE tenant_id = @TenantId AND id IN @Ids;";
+            var res = await db.ExecuteAsync(sql, new { TenantId = tenantId, Ids = ids.ToArray(), DeletedBy = deletedBy });
+            return res;
+        }
+
+        public async Task<bool> ExistsByCodeAsync(Guid tenantId, string shiftCode, Guid? excludeId = null)
+        {
+            using var db = _connectionFactory();
+            var sql = @"SELECT COUNT(1) FROM shift WHERE tenant_id = @TenantId AND shift_code = @ShiftCode AND is_deleted = 0" + (excludeId.HasValue ? " AND id <> @ExcludeId" : "");
+            var count = await db.ExecuteScalarAsync<int>(sql, new { TenantId = tenantId, ShiftCode = shiftCode, ExcludeId = excludeId });
+            return count > 0;
+        }
+    }
+}

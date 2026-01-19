@@ -1,0 +1,11 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace MISA.AMIS.SX.Core.DTOs
+{
+    public class UpdateStatusDto
+    {
+        public IEnumerable<Guid> Ids { get; set; } = Array.Empty<Guid>();
+        public int Status { get; set; }
+    }
+}

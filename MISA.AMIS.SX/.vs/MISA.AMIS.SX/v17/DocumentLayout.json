@@ -1,0 +1,1255 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\dotnet\\MISA.AMIS.SX\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\dtos\\shiftdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\dtos\\shiftdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\dtos\\shiftcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\dtos\\shiftcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\dtos\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\dtos\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\dtos\\filtercriteria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\dtos\\filtercriteria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\dtos\\auditabledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\dtos\\auditabledto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|solutionrelative:misa.amis.sx.infrastructure\\repositories\\baserepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\controllers\\shiftscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\controllers\\shiftscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\middleware\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\middleware\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\middleware\\tenantmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\middleware\\tenantmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\services\\shiftservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\services\\shiftservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.infrastructure\\repositories\\shiftrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|solutionrelative:misa.amis.sx.infrastructure\\repositories\\shiftrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\common\\apiresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\common\\apiresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\dtos\\shiftinputdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\dtos\\shiftinputdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\dtos\\shiftupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\dtos\\shiftupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\entities\\shift.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\entities\\shift.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\enums\\entitystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\enums\\entitystatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\FIX_JSONELEMENT_ERROR.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FIX_JSONELEMENT_ERROR.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\fix_jsonelement_code.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:fix_jsonelement_code.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_Complete_Testing.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:postman\\Shift_API_Complete_Testing.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\FRONTEND_INTEGRATION_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FRONTEND_INTEGRATION_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\entities\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\entities\\baseentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\interfaces\\ishiftservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\interfaces\\ishiftservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\common\\defaultvalues.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\common\\defaultvalues.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\common\\columnattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\common\\columnattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\dtos\\advancedfilterrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\dtos\\advancedfilterrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\dtos\\updatestatusdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\dtos\\updatestatusdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\interfaces\\irepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\interfaces\\irepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\enums\\filteroperator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\enums\\filteroperator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_HTTPS_7074.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:postman\\Shift_API_HTTPS_7074.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_Complete_Port_7074.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:postman\\Shift_API_Complete_Port_7074.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\migrations\\004_final_schema_alignment.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:migrations\\004_final_schema_alignment.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\migrations\\003_add_is_deleted_column.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:migrations\\003_add_is_deleted_column.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\FIX_DATABASE_SCHEMA_IMPLEMENTATION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FIX_DATABASE_SCHEMA_IMPLEMENTATION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\FIX_DATABASE_SCHEMA_MISMATCH.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FIX_DATABASE_SCHEMA_MISMATCH.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.infrastructure\\data\\dbconnectionfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|solutionrelative:misa.amis.sx.infrastructure\\data\\dbconnectionfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\obj\\project.assets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MISA.AMIS.SX.Api\\obj\\project.assets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\interfaces\\idbconnectionfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\interfaces\\idbconnectionfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\interfaces\\ishiftrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\interfaces\\ishiftrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_Complete_Collection_Port_7074.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:postman\\Shift_API_Complete_Collection_Port_7074.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\postman\\POSTMAN_COLLECTION_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:postman\\POSTMAN_COLLECTION_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\DTO_REFACTORING_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DTO_REFACTORING_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\migrations\\000_create_tenant_user_tables.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:migrations\\000_create_tenant_user_tables.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\migrations\\001_add_working_break_hours.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:migrations\\001_add_working_break_hours.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\ADVANCED_FILTER_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ADVANCED_FILTER_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\ADVANCED_FILTER_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ADVANCED_FILTER_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\CODE_REVIEW_AND_VALIDATION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:CODE_REVIEW_AND_VALIDATION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\exceptions\\notfoundexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\exceptions\\notfoundexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\API_RESPONSE_STRUCTURE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:API_RESPONSE_STRUCTURE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\SEARCH_FILTER_SORT_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SEARCH_FILTER_SORT_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift API.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:postman\\Shift API.postman_collection.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\exceptions\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\exceptions\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\enums\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\enums\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\interfaces\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\interfaces\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\entities\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\entities\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.infrastructure\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|solutionrelative:misa.amis.sx.infrastructure\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.infrastructure\\repositories\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|solutionrelative:misa.amis.sx.infrastructure\\repositories\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.infrastructure\\data\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|solutionrelative:misa.amis.sx.infrastructure\\data\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\controllers\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\controllers\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\services\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\services\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.api\\misa.amis.sx.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{C5FC9DA0-9314-4C7D-8623-51E30E3DF1FB}|MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj|solutionrelative:misa.amis.sx.api\\misa.amis.sx.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.core\\misa.amis.sx.core.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{022141A5-F36E-447B-8FEA-A6DD54A8A076}|MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj|solutionrelative:misa.amis.sx.core\\misa.amis.sx.core.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|d:\\dotnet\\misa.amis.sx\\misa.amis.sx.infrastructure\\misa.amis.sx.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{BD3F6045-2017-40C5-94BB-842A3DD107A9}|MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj|solutionrelative:misa.amis.sx.infrastructure\\misa.amis.sx.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\ARCHITECTURE_AND_DATA_FLOW.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ARCHITECTURE_AND_DATA_FLOW.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\DATABASE_MIGRATION_ANALYSIS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DATABASE_MIGRATION_ANALYSIS.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\BASE_REPOSITORY_REFACTORING_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:BASE_REPOSITORY_REFACTORING_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\DEFAULT_VALUES_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DEFAULT_VALUES_GUIDE.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\DATABASE_SCHEMA_COMPARISON.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:DATABASE_SCHEMA_COMPARISON.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\migrations\\002_align_schema_with_design.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:migrations\\002_align_schema_with_design.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\REPOSITORY_OPTIMIZATION_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:REPOSITORY_OPTIMIZATION_SUMMARY.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\migrations\\000_create_database_schema.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:migrations\\000_create_database_schema.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\dotnet\\MISA.AMIS.SX\\quick_fix.bat||{3B902123-F8A7-4915-9F01-361F908088D0}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:quick_fix.bat||{3B902123-F8A7-4915-9F01-361F908088D0}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 314,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BaseRepository.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Repositories\\BaseRepository.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Infrastructure\\Repositories\\BaseRepository.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Repositories\\BaseRepository.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Infrastructure\\Repositories\\BaseRepository.cs",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAcwEkAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T07:10:25.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuditableDto.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\AuditableDto.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\DTOs\\AuditableDto.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\AuditableDto.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\DTOs\\AuditableDto.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwCMAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T14:49:41.369Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FilterCriteria.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\FilterCriteria.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\DTOs\\FilterCriteria.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\FilterCriteria.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\DTOs\\FilterCriteria.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABoAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T12:15:43.617Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PagedResult.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\PagedResult.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\DTOs\\PagedResult.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\PagedResult.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\DTOs\\PagedResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T10:03:44.4Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ShiftCreateDto.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\ShiftCreateDto.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\DTOs\\ShiftCreateDto.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\ShiftCreateDto.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\DTOs\\ShiftCreateDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T10:03:14.878Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ShiftDto.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\ShiftDto.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\DTOs\\ShiftDto.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\ShiftDto.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\DTOs\\ShiftDto.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA7wBkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T10:02:50.29Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ShiftsController.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Controllers\\ShiftsController.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Controllers\\ShiftsController.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Controllers\\ShiftsController.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Controllers\\ShiftsController.cs",
+              "ViewState": "AgIAALEAAAAAAAAAAAAUwOQAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T15:55:46.155Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ExceptionMiddleware.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Middleware\\ExceptionMiddleware.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Middleware\\ExceptionMiddleware.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Middleware\\ExceptionMiddleware.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Middleware\\ExceptionMiddleware.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAEwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T14:55:27.819Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "TenantMiddleware.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Middleware\\TenantMiddleware.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Middleware\\TenantMiddleware.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Middleware\\TenantMiddleware.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Middleware\\TenantMiddleware.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAYwEQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T14:57:26.027Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ShiftRepository.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Repositories\\ShiftRepository.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Infrastructure\\Repositories\\ShiftRepository.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Repositories\\ShiftRepository.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Infrastructure\\Repositories\\ShiftRepository.cs",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAcwF4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T10:04:27.705Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ShiftService.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Services\\ShiftService.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Services\\ShiftService.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Services\\ShiftService.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Services\\ShiftService.cs",
+              "ViewState": "AgIAAKIAAAAAAAAAAAAAALAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T15:55:21.376Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "BaseController.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Controllers\\BaseController.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Controllers\\BaseController.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Controllers\\BaseController.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Controllers\\BaseController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T15:15:53.771Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ApiResponse.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Common\\ApiResponse.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Common\\ApiResponse.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Common\\ApiResponse.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Common\\ApiResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T14:54:02.884Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ShiftUpdateDto.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\ShiftUpdateDto.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\DTOs\\ShiftUpdateDto.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\ShiftUpdateDto.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\DTOs\\ShiftUpdateDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T10:03:35.738Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ShiftInputDto.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\ShiftInputDto.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\DTOs\\ShiftInputDto.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\ShiftInputDto.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\DTOs\\ShiftInputDto.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAgwCkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T14:50:22.964Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Shift.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Entities\\Shift.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Entities\\Shift.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Entities\\Shift.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Entities\\Shift.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAxwEgAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T10:02:15.327Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "EntityStatus.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Enums\\EntityStatus.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Enums\\EntityStatus.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Enums\\EntityStatus.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Enums\\EntityStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T08:36:43.32Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "FIX_JSONELEMENT_ERROR.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\FIX_JSONELEMENT_ERROR.md",
+              "RelativeDocumentMoniker": "FIX_JSONELEMENT_ERROR.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\FIX_JSONELEMENT_ERROR.md",
+              "RelativeToolTip": "FIX_JSONELEMENT_ERROR.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-18T08:05:20.026Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "fix_jsonelement_code.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\fix_jsonelement_code.cs",
+              "RelativeDocumentMoniker": "fix_jsonelement_code.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\fix_jsonelement_code.cs",
+              "RelativeToolTip": "fix_jsonelement_code.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-18T08:06:07.332Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "FRONTEND_INTEGRATION_GUIDE.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\FRONTEND_INTEGRATION_GUIDE.md",
+              "RelativeDocumentMoniker": "FRONTEND_INTEGRATION_GUIDE.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\FRONTEND_INTEGRATION_GUIDE.md",
+              "RelativeToolTip": "FRONTEND_INTEGRATION_GUIDE.md",
+              "ViewState": "AgIAAPoCAAAAAAAAAAAAAEMEAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-18T05:45:29.234Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Shift_API_Complete_Testing.postman_collection.json",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_Complete_Testing.postman_collection.json",
+              "RelativeDocumentMoniker": "postman\\Shift_API_Complete_Testing.postman_collection.json",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_Complete_Testing.postman_collection.json",
+              "RelativeToolTip": "postman\\Shift_API_Complete_Testing.postman_collection.json",
+              "ViewState": "AgIAANsDAAAAAAAAAAAmwAIEAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-18T05:42:40.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "IShiftService.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\IShiftService.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Interfaces\\IShiftService.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\IShiftService.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Interfaces\\IShiftService.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAADwvzYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T15:54:58.573Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "BaseEntity.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Entities\\BaseEntity.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Entities\\BaseEntity.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Entities\\BaseEntity.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Entities\\BaseEntity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T08:36:36.278Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ColumnAttribute.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Common\\ColumnAttribute.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Common\\ColumnAttribute.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Common\\ColumnAttribute.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Common\\ColumnAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T08:42:40.906Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "DefaultValues.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Common\\DefaultValues.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Common\\DefaultValues.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Common\\DefaultValues.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Common\\DefaultValues.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T13:01:17.855Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "AdvancedFilterRequest.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\AdvancedFilterRequest.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\DTOs\\AdvancedFilterRequest.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\AdvancedFilterRequest.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\DTOs\\AdvancedFilterRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T12:16:03.956Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "UpdateStatusDto.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\UpdateStatusDto.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\DTOs\\UpdateStatusDto.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\DTOs\\UpdateStatusDto.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\DTOs\\UpdateStatusDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T17:04:01.502Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "IRepository.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\IRepository.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Interfaces\\IRepository.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\IRepository.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Interfaces\\IRepository.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAYwDAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T08:36:39.894Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "FilterOperator.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Enums\\FilterOperator.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Enums\\FilterOperator.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Enums\\FilterOperator.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Enums\\FilterOperator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-16T12:15:21.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Program.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Program.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Program.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Program.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAArwFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T15:55:52.336Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Shift_API_Complete_Port_7074.postman_collection.json",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_Complete_Port_7074.postman_collection.json",
+              "RelativeDocumentMoniker": "postman\\Shift_API_Complete_Port_7074.postman_collection.json",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_Complete_Port_7074.postman_collection.json",
+              "RelativeToolTip": "postman\\Shift_API_Complete_Port_7074.postman_collection.json",
+              "ViewState": "AgIAALAAAAAAAAAAAAAAAMsAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-17T12:08:54.268Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Shift_API_HTTPS_7074.postman_collection.json",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_HTTPS_7074.postman_collection.json",
+              "RelativeDocumentMoniker": "postman\\Shift_API_HTTPS_7074.postman_collection.json",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_HTTPS_7074.postman_collection.json",
+              "RelativeToolTip": "postman\\Shift_API_HTTPS_7074.postman_collection.json",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAALMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-17T15:23:20.772Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "FIX_DATABASE_SCHEMA_IMPLEMENTATION.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\FIX_DATABASE_SCHEMA_IMPLEMENTATION.md",
+              "RelativeDocumentMoniker": "FIX_DATABASE_SCHEMA_IMPLEMENTATION.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\FIX_DATABASE_SCHEMA_IMPLEMENTATION.md",
+              "RelativeToolTip": "FIX_DATABASE_SCHEMA_IMPLEMENTATION.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJUBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-17T08:28:04.067Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "FIX_DATABASE_SCHEMA_MISMATCH.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\FIX_DATABASE_SCHEMA_MISMATCH.md",
+              "RelativeDocumentMoniker": "FIX_DATABASE_SCHEMA_MISMATCH.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\FIX_DATABASE_SCHEMA_MISMATCH.md",
+              "RelativeToolTip": "FIX_DATABASE_SCHEMA_MISMATCH.md",
+              "ViewState": "AgIAABoBAAAAAAAAAAAAAD8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-17T08:12:34.219Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "004_final_schema_alignment.sql",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\004_final_schema_alignment.sql",
+              "RelativeDocumentMoniker": "migrations\\004_final_schema_alignment.sql",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\004_final_schema_alignment.sql",
+              "RelativeToolTip": "migrations\\004_final_schema_alignment.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-01-17T08:10:50.074Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "003_add_is_deleted_column.sql",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\003_add_is_deleted_column.sql",
+              "RelativeDocumentMoniker": "migrations\\003_add_is_deleted_column.sql",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\003_add_is_deleted_column.sql",
+              "RelativeToolTip": "migrations\\003_add_is_deleted_column.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-01-17T07:26:59.468Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "quick_fix.bat",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\quick_fix.bat",
+              "RelativeDocumentMoniker": "quick_fix.bat",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\quick_fix.bat",
+              "RelativeToolTip": "quick_fix.bat",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000614|",
+              "WhenOpened": "2026-01-17T08:13:26.03Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "000_create_database_schema.sql",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\000_create_database_schema.sql",
+              "RelativeDocumentMoniker": "migrations\\000_create_database_schema.sql",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\000_create_database_schema.sql",
+              "RelativeToolTip": "migrations\\000_create_database_schema.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-01-17T07:28:43.46Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "DbConnectionFactory.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Data\\DbConnectionFactory.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Infrastructure\\Data\\DbConnectionFactory.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Data\\DbConnectionFactory.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Infrastructure\\Data\\DbConnectionFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T15:15:14.394Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Properties\\launchSettings.json",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Properties\\launchSettings.json",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-17T07:04:50.125Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "project.assets.json",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\obj\\project.assets.json",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\obj\\project.assets.json",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\obj\\project.assets.json",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\obj\\project.assets.json",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-17T07:06:23.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "IDbConnectionFactory.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\IDbConnectionFactory.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Interfaces\\IDbConnectionFactory.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\IDbConnectionFactory.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Interfaces\\IDbConnectionFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T15:15:09.442Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "IShiftRepository.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\IShiftRepository.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Interfaces\\IShiftRepository.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\IShiftRepository.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Interfaces\\IShiftRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAxwDUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T10:03:56.857Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Shift_API_Complete_Collection_Port_7074.postman_collection.json",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_Complete_Collection_Port_7074.postman_collection.json",
+              "RelativeDocumentMoniker": "postman\\Shift_API_Complete_Collection_Port_7074.postman_collection.json",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift_API_Complete_Collection_Port_7074.postman_collection.json",
+              "RelativeToolTip": "postman\\Shift_API_Complete_Collection_Port_7074.postman_collection.json",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAOkFAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-16T15:51:55.223Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "POSTMAN_COLLECTION_GUIDE.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\postman\\POSTMAN_COLLECTION_GUIDE.md",
+              "RelativeDocumentMoniker": "postman\\POSTMAN_COLLECTION_GUIDE.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\postman\\POSTMAN_COLLECTION_GUIDE.md",
+              "RelativeToolTip": "postman\\POSTMAN_COLLECTION_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGQCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T15:53:14.763Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "REPOSITORY_OPTIMIZATION_SUMMARY.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\REPOSITORY_OPTIMIZATION_SUMMARY.md",
+              "RelativeDocumentMoniker": "REPOSITORY_OPTIMIZATION_SUMMARY.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\REPOSITORY_OPTIMIZATION_SUMMARY.md",
+              "RelativeToolTip": "REPOSITORY_OPTIMIZATION_SUMMARY.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAM8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T15:46:36.839Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "DTO_REFACTORING_SUMMARY.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\DTO_REFACTORING_SUMMARY.md",
+              "RelativeDocumentMoniker": "DTO_REFACTORING_SUMMARY.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\DTO_REFACTORING_SUMMARY.md",
+              "RelativeToolTip": "DTO_REFACTORING_SUMMARY.md",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAAAJ8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T14:52:54.923Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "002_align_schema_with_design.sql",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\002_align_schema_with_design.sql",
+              "RelativeDocumentMoniker": "migrations\\002_align_schema_with_design.sql",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\002_align_schema_with_design.sql",
+              "RelativeToolTip": "migrations\\002_align_schema_with_design.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-01-16T13:33:47.701Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "DATABASE_SCHEMA_COMPARISON.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\DATABASE_SCHEMA_COMPARISON.md",
+              "RelativeDocumentMoniker": "DATABASE_SCHEMA_COMPARISON.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\DATABASE_SCHEMA_COMPARISON.md",
+              "RelativeToolTip": "DATABASE_SCHEMA_COMPARISON.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T13:30:32.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "000_create_tenant_user_tables.sql",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\000_create_tenant_user_tables.sql",
+              "RelativeDocumentMoniker": "migrations\\000_create_tenant_user_tables.sql",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\000_create_tenant_user_tables.sql",
+              "RelativeToolTip": "migrations\\000_create_tenant_user_tables.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-01-16T13:00:56.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "001_add_working_break_hours.sql",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\001_add_working_break_hours.sql",
+              "RelativeDocumentMoniker": "migrations\\001_add_working_break_hours.sql",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\migrations\\001_add_working_break_hours.sql",
+              "RelativeToolTip": "migrations\\001_add_working_break_hours.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-01-16T10:58:22.345Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "DEFAULT_VALUES_GUIDE.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\DEFAULT_VALUES_GUIDE.md",
+              "RelativeDocumentMoniker": "DEFAULT_VALUES_GUIDE.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\DEFAULT_VALUES_GUIDE.md",
+              "RelativeToolTip": "DEFAULT_VALUES_GUIDE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAL8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T13:09:12.773Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "WeatherForecastController.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Controllers\\WeatherForecastController.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Controllers\\WeatherForecastController.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Controllers\\WeatherForecastController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-11T09:56:29.798Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "BASE_REPOSITORY_REFACTORING_SUMMARY.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\BASE_REPOSITORY_REFACTORING_SUMMARY.md",
+              "RelativeDocumentMoniker": "BASE_REPOSITORY_REFACTORING_SUMMARY.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\BASE_REPOSITORY_REFACTORING_SUMMARY.md",
+              "RelativeToolTip": "BASE_REPOSITORY_REFACTORING_SUMMARY.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T12:33:46.171Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "ADVANCED_FILTER_SUMMARY.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\ADVANCED_FILTER_SUMMARY.md",
+              "RelativeDocumentMoniker": "ADVANCED_FILTER_SUMMARY.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\ADVANCED_FILTER_SUMMARY.md",
+              "RelativeToolTip": "ADVANCED_FILTER_SUMMARY.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T12:23:20.919Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "ADVANCED_FILTER_GUIDE.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\ADVANCED_FILTER_GUIDE.md",
+              "RelativeDocumentMoniker": "ADVANCED_FILTER_GUIDE.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\ADVANCED_FILTER_GUIDE.md",
+              "RelativeToolTip": "ADVANCED_FILTER_GUIDE.md",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAIYCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T12:22:01.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "CODE_REVIEW_AND_VALIDATION.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\CODE_REVIEW_AND_VALIDATION.md",
+              "RelativeDocumentMoniker": "CODE_REVIEW_AND_VALIDATION.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\CODE_REVIEW_AND_VALIDATION.md",
+              "RelativeToolTip": "CODE_REVIEW_AND_VALIDATION.md",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAAABwAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T11:42:28.165Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "DATABASE_MIGRATION_ANALYSIS.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\DATABASE_MIGRATION_ANALYSIS.md",
+              "RelativeDocumentMoniker": "DATABASE_MIGRATION_ANALYSIS.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\DATABASE_MIGRATION_ANALYSIS.md",
+              "RelativeToolTip": "DATABASE_MIGRATION_ANALYSIS.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T10:57:32.824Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "ARCHITECTURE_AND_DATA_FLOW.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\ARCHITECTURE_AND_DATA_FLOW.md",
+              "RelativeDocumentMoniker": "ARCHITECTURE_AND_DATA_FLOW.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\ARCHITECTURE_AND_DATA_FLOW.md",
+              "RelativeToolTip": "ARCHITECTURE_AND_DATA_FLOW.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPoCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-16T09:56:37.128Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "NotFoundException.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Exceptions\\NotFoundException.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Exceptions\\NotFoundException.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Exceptions\\NotFoundException.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Exceptions\\NotFoundException.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T08:36:46.768Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "API_RESPONSE_STRUCTURE.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\API_RESPONSE_STRUCTURE.md",
+              "RelativeDocumentMoniker": "API_RESPONSE_STRUCTURE.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\API_RESPONSE_STRUCTURE.md",
+              "RelativeToolTip": "API_RESPONSE_STRUCTURE.md",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAAKUBAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-15T17:05:04.583Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "SEARCH_FILTER_SORT_GUIDE.md",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\SEARCH_FILTER_SORT_GUIDE.md",
+              "RelativeDocumentMoniker": "SEARCH_FILTER_SORT_GUIDE.md",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\SEARCH_FILTER_SORT_GUIDE.md",
+              "RelativeToolTip": "SEARCH_FILTER_SORT_GUIDE.md",
+              "ViewState": "AgIAAKwBAAAAAAAAAAAowMsBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-15T17:31:50.261Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Shift API.postman_collection.json",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift API.postman_collection.json",
+              "RelativeDocumentMoniker": "postman\\Shift API.postman_collection.json",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\postman\\Shift API.postman_collection.json",
+              "RelativeToolTip": "postman\\Shift API.postman_collection.json",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAAAKQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-14T11:32:32.151Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "MISA.AMIS.SX.Infrastructure.csproj",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj",
+              "RelativeToolTip": "MISA.AMIS.SX.Infrastructure\\MISA.AMIS.SX.Infrastructure.csproj",
+              "ViewState": "AgIAABEAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-12T15:15:22.217Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "MISA.AMIS.SX.Api.csproj",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\MISA.AMIS.SX.Api.csproj",
+              "ViewState": "AgIAABQAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-11T10:00:02.959Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "MISA.AMIS.SX.Core.csproj",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\MISA.AMIS.SX.Core.csproj",
+              "ViewState": "AgIAABMAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-11T10:03:05.59Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\appsettings.json",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\appsettings.json",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-10T16:09:53.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Repositories\\.gitkeep",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Infrastructure\\Repositories\\.gitkeep",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Repositories\\.gitkeep",
+              "RelativeToolTip": "MISA.AMIS.SX.Infrastructure\\Repositories\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-10T08:37:05.217Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Data\\.gitkeep",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Infrastructure\\Data\\.gitkeep",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Data\\.gitkeep",
+              "RelativeToolTip": "MISA.AMIS.SX.Infrastructure\\Data\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-10T08:37:06.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Controllers\\.gitkeep",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Controllers\\.gitkeep",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Controllers\\.gitkeep",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Controllers\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-10T08:37:13.216Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Services\\.gitkeep",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Api\\Services\\.gitkeep",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Api\\Services\\.gitkeep",
+              "RelativeToolTip": "MISA.AMIS.SX.Api\\Services\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-10T08:37:21.51Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Exceptions\\.gitkeep",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Exceptions\\.gitkeep",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Exceptions\\.gitkeep",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Exceptions\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-10T08:02:07.463Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Enums\\.gitkeep",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Enums\\.gitkeep",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Enums\\.gitkeep",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Enums\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-10T08:02:05.063Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\.gitkeep",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Interfaces\\.gitkeep",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Interfaces\\.gitkeep",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Interfaces\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-10T08:02:02.961Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Entities\\.gitkeep",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Entities\\.gitkeep",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Entities\\.gitkeep",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Entities\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-01-10T08:02:00.064Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Class1.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Core\\Class1.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Core\\Class1.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Core\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T07:48:46.64Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "Class1.cs",
+              "DocumentMoniker": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Class1.cs",
+              "RelativeDocumentMoniker": "MISA.AMIS.SX.Infrastructure\\Class1.cs",
+              "ToolTip": "D:\\dotnet\\MISA.AMIS.SX\\MISA.AMIS.SX.Infrastructure\\Class1.cs",
+              "RelativeToolTip": "MISA.AMIS.SX.Infrastructure\\Class1.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T07:47:43.736Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

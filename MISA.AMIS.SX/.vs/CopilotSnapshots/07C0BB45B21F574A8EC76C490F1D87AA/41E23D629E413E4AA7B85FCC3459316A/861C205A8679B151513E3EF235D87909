@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
+namespace MISA.AMIS.SX.Core.DTOs
+{
+    /// <summary>
+    /// DTO for bulk status update
+    /// </summary>
+    public class UpdateStatusDto
+    {
+        [Required(ErrorMessage = "Danh sách ID là bắt buộc")]
+        [MinLength(1, ErrorMessage = "Phải có ít nhất 1 ID")]
+        public IEnumerable<Guid> Ids { get; set; } = new List<Guid>();
+        
+        [Required(ErrorMessage = "Trạng thái là bắt buộc")]
+        [Range(0, 1, ErrorMessage = "Trạng thái phải là 0 (Ngưng sử dụng) hoặc 1 (Đang sử dụng)")]
+        public int Status { get; set; }
+    }
+}

@@ -1,0 +1,43 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace MISA.AMIS.SX.Core.DTOs
+{
+    /// <summary>
+    /// N?i dung hàm
+    /// </summary>
+    /// Ch?c n?ng: DTO d�ng ?? c?p nh?t ca làm vi?c
+    /// Created by : PTThe (06/06/2024)
+    public class ShiftUpdateDto
+    {
+        [Required(ErrorMessage = "Mã ca làm việc là bắt buộc")]
+        [MaxLength(50, ErrorMessage = "Mã ca làm việc không được vượt quá 50 ký tự")]
+        public string ShiftCode { get; set; } = string.Empty;
+        
+        [Required(ErrorMessage = "Tên ca làm việc là bắt buộc")]
+        [MaxLength(100, ErrorMessage = "Tên ca làm việc không được vượt quá 100 ký tự")]
+        public string ShiftName { get; set; } = string.Empty;
+        
+        [Required(ErrorMessage = "Giờ bắt đầu là bắt buộc")]
+        public TimeSpan StartTime { get; set; }
+        
+        [Required(ErrorMessage = "Giờ kết thúc là bắt buộc")]
+        public TimeSpan EndTime { get; set; }
+        
+        public TimeSpan? BreakStartTime { get; set; }
+        public TimeSpan? BreakEndTime { get; set; }
+        
+        // ⭐ NEW: Optional - auto-calculate if not provided
+        [Range(0, 99.99, ErrorMessage = "Tổng giờ làm phải từ 0 đến 99.99")]
+        public decimal? WorkingHour { get; set; }
+        
+        [Range(0, 99.99, ErrorMessage = "Tổng giờ nghỉ phải từ 0 đến 99.99")]
+        public decimal? BreakHour { get; set; }
+        
+        [MaxLength(500, ErrorMessage = "Mô tả không được vượt quá 500 ký tự")]
+        public string? Description { get; set; }
+        
+        [Range(0, 1, ErrorMessage = "Trạng thái phải là 0 (Ngưng sử dụng) hoặc 1 (Đang sử dụng)")]
+        public int Status { get; set; } = 1;
+    }
+}
